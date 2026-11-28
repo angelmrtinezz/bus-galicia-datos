@@ -449,266 +449,43 @@
   "desactualizada": true
  },
  "4048": {
-  "huella": "9fd4937ded14125f84510359ca4aa432",
-  "fecha": "2026-11-26T08:41:47.909Z",
+  "huella": "ef1354853fcad08d0c312819f8b06584",
+  "fecha": "2026-11-28T23:53:29.035Z",
   "modelo": "claude-code (tarea local)",
-  "pdf": "https://axenda-files.vigo.org/media/4048/156CORTETRAFICOCARREIRANOCTURNABEMBRIVE_GAL__es.pdf",
+  "pdf": null,
   "datos": {
    "afecta_recorrido": true,
-   "resumen": "Sábado 28 de noviembre desde las 18:00 hasta el fin de la Carreira Nocturna de Bembrive, corte en Estrada de Bembrive y Rúa da Cruz. L6 se desvía desde el cruce de Eifonso por Rúa de Eifonso, Camiño de Palamés y Estrada de Bembrive; L14 desde Xeme por Rúa de Eifonso, Camiño de Palamés y Subida á Cruz, en ambos sentidos. Paradas anuladas en Estrada de Bembrive y Rúa da Cruz.",
+   "resumen": "Sábado 28 de noviembre desde las 18:00 hasta el fin de la XV Carreira Solidaria Nocturna de Bembrive, corte de tráfico que afecta a L6 y L14. El aviso ya no trae PDF ni dice qué calles se cortan ni por dónde van las líneas: desvío sin dibujar.",
    "vigencia": {
     "desde": "2026-11-28",
     "hasta": "2026-11-28",
     "hora_inicio": "18:00",
     "hora_fin": null
    },
-   "tramos": [
-    {
-     "lineas": [
-      "6"
-     ],
-     "lineas_excluidas": [],
-     "calle_cortada": "Estrada de Bembrive",
-     "hacia": null,
-     "desde_calle": null,
-     "itinerario": [
-      "Rúa de Eifonso",
-      "Camiño de Palamés",
-      "Estrada de Bembrive"
-     ],
-     "paradas_provisionales": []
-    },
-    {
-     "lineas": [
-      "14"
-     ],
-     "lineas_excluidas": [],
-     "calle_cortada": "Estrada de Bembrive",
-     "hacia": null,
-     "desde_calle": "Rúa de Xeme",
-     "itinerario": [
-      "Rúa de Eifonso",
-      "Camiño de Palamés",
-      "Subida á Cruz"
-     ],
-     "paradas_provisionales": []
-    }
-   ],
+   "tramos": [],
    "recortes": [],
-   "paradas_anuladas": [
-    {
-     "calle": "Estrada de Bembrive",
-     "numero": "160",
-     "numero_parada": null,
-     "lineas": []
-    },
-    {
-     "calle": "Estrada de Bembrive",
-     "numero": "173",
-     "numero_parada": null,
-     "lineas": []
-    },
-    {
-     "calle": "Estrada de Bembrive",
-     "numero": "180",
-     "numero_parada": null,
-     "lineas": []
-    },
-    {
-     "calle": "Estrada de Bembrive",
-     "numero": "195",
-     "numero_parada": null,
-     "lineas": []
-    },
-    {
-     "calle": "Estrada de Bembrive",
-     "numero": "237",
-     "numero_parada": null,
-     "lineas": []
-    },
-    {
-     "calle": "Estrada de Bembrive",
-     "numero": "238",
-     "numero_parada": null,
-     "lineas": []
-    },
-    {
-     "calle": "Estrada de Bembrive",
-     "numero": "269",
-     "numero_parada": null,
-     "lineas": []
-    },
-    {
-     "calle": "Estrada de Bembrive",
-     "numero": "278",
-     "numero_parada": null,
-     "lineas": []
-    },
-    {
-     "calle": "Estrada de Bembrive",
-     "numero": "318",
-     "numero_parada": null,
-     "lineas": []
-    },
-    {
-     "calle": "Estrada de Bembrive",
-     "numero": "Alameda",
-     "numero_parada": null,
-     "lineas": []
-    },
-    {
-     "calle": "Estrada de Bembrive",
-     "numero": "Centro de saúde",
-     "numero_parada": null,
-     "lineas": []
-    },
-    {
-     "calle": "Estrada de Bembrive",
-     "numero": "Rapadouros",
-     "numero_parada": null,
-     "lineas": []
-    },
-    {
-     "calle": "Rúa da Cruz",
-     "numero": "1",
-     "numero_parada": null,
-     "lineas": []
-    },
-    {
-     "calle": "Rúa da Cruz",
-     "numero": "2",
-     "numero_parada": null,
-     "lineas": []
-    },
-    {
-     "calle": "Rúa da Cruz",
-     "numero": "18",
-     "numero_parada": null,
-     "lineas": []
-    },
-    {
-     "calle": "Rúa da Cruz",
-     "numero": "19",
-     "numero_parada": null,
-     "lineas": []
-    },
-    {
-     "calle": "Rúa da Cruz",
-     "numero": "36",
-     "numero_parada": null,
-     "lineas": []
-    },
-    {
-     "calle": "Rúa da Cruz",
-     "numero": "49",
-     "numero_parada": null,
-     "lineas": []
-    }
-   ],
+   "paradas_anuladas": [],
    "ocasional": null
-  },
-  "desactualizada": true
+  }
  },
  "4049": {
-  "huella": "3f9e017feac0af2ad66fb80335dc39be",
-  "fecha": "2026-11-26T08:41:49.135Z",
+  "huella": "0f457de030aece16e52708793ba10ead",
+  "fecha": "2026-11-28T23:53:30.281Z",
   "modelo": "claude-code (tarea local)",
-  "pdf": "https://axenda-files.vigo.org/media/4049/157CORTETRAFICOCARREIRA-ERGUETEECORRE_GAL_V1_es.pdf",
+  "pdf": null,
   "datos": {
    "afecta_recorrido": true,
-   "resumen": "Sábado 28 de noviembre de 09:30 a 11:00 aprox., carrera «Érguete e Corre» en Bouzas. L10, L15B y L15C hacia Praza de Eugenio Fadrique van desde Samil (Verbum) por Avenida de Samil, Avenida de Europa, Avenida de Castelao y Rúa da Coruña; hacia Samil al revés. C3d y C3i tienen desvíos distintos según la variante (Bouzas/Coia) y no se dibujan. Anuladas todas las paradas de Eduardo Cabello, Pescadores, Suárez Llanos, Tomás Paredes, Tomás Alonso, Camilo Veiga, Avenida da Atlántida y Avenida de Samil entre Atlántida y la rotonda de Argazada.",
+   "resumen": "Sábado 28 de noviembre de 09:30 a 11:00 aprox., corte de tráfico por un evento deportivo en Bouzas que afecta a L10, L15B, L15C, C3d y C3i. El aviso ya no trae PDF ni dice qué calles se cortan ni por dónde van las líneas: desvío sin dibujar.",
    "vigencia": {
     "desde": "2026-11-28",
     "hasta": "2026-11-28",
     "hora_inicio": "09:30",
     "hora_fin": "11:00"
    },
-   "tramos": [
-    {
-     "lineas": [
-      "10",
-      "15B",
-      "15C"
-     ],
-     "lineas_excluidas": [],
-     "calle_cortada": "Avenida da Atlántida",
-     "hacia": "Praza de Eugenio Fadrique",
-     "desde_calle": "Avenida de Samil",
-     "itinerario": [
-      "Avenida de Samil",
-      "Avenida de Europa",
-      "Avenida de Castelao",
-      "Rúa da Coruña",
-      "Praza de Eugenio Fadrique"
-     ],
-     "paradas_provisionales": []
-    },
-    {
-     "lineas": [
-      "10",
-      "15B",
-      "15C"
-     ],
-     "lineas_excluidas": [],
-     "calle_cortada": "Avenida da Atlántida",
-     "hacia": "Avenida de Samil",
-     "desde_calle": "Praza de Eugenio Fadrique",
-     "itinerario": [
-      "Rúa da Coruña",
-      "Avenida de Castelao",
-      "Avenida de Europa",
-      "Avenida de Samil"
-     ],
-     "paradas_provisionales": []
-    }
-   ],
+   "tramos": [],
    "recortes": [],
-   "paradas_anuladas": [
-    {
-     "calle": "Rúa de Eduardo Cabello",
-     "numero": null,
-     "numero_parada": null,
-     "lineas": []
-    },
-    {
-     "calle": "Rúa dos Pescadores",
-     "numero": null,
-     "numero_parada": null,
-     "lineas": []
-    },
-    {
-     "calle": "Rúa de Suárez Llanos",
-     "numero": null,
-     "numero_parada": null,
-     "lineas": []
-    },
-    {
-     "calle": "Rúa de Tomás Paredes",
-     "numero": null,
-     "numero_parada": null,
-     "lineas": []
-    },
-    {
-     "calle": "Rúa de Tomás Alonso",
-     "numero": null,
-     "numero_parada": null,
-     "lineas": []
-    },
-    {
-     "calle": "Rúa de Camilo Veiga",
-     "numero": null,
-     "numero_parada": null,
-     "lineas": []
-    },
-    {
-     "calle": "Avenida da Atlántida",
-     "numero": null,
-     "numero_parada": null,
-     "lineas": []
-    }
-   ],
+   "paradas_anuladas": [],
    "ocasional": null
-  },
-  "desactualizada": true
+  }
  }
 }
