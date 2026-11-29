@@ -447,45 +447,5 @@
    "ocasional": null
   },
   "desactualizada": true
- },
- "4048": {
-  "huella": "ef1354853fcad08d0c312819f8b06584",
-  "fecha": "2026-11-28T23:53:29.035Z",
-  "modelo": "claude-code (tarea local)",
-  "pdf": null,
-  "datos": {
-   "afecta_recorrido": true,
-   "resumen": "Sábado 28 de noviembre desde las 18:00 hasta el fin de la XV Carreira Solidaria Nocturna de Bembrive, corte de tráfico que afecta a L6 y L14. El aviso ya no trae PDF ni dice qué calles se cortan ni por dónde van las líneas: desvío sin dibujar.",
-   "vigencia": {
-    "desde": "2026-11-28",
-    "hasta": "2026-11-28",
-    "hora_inicio": "18:00",
-    "hora_fin": null
-   },
-   "tramos": [],
-   "recortes": [],
-   "paradas_anuladas": [],
-   "ocasional": null
-  }
- },
- "4049": {
-  "huella": "0f457de030aece16e52708793ba10ead",
-  "fecha": "2026-11-28T23:53:30.281Z",
-  "modelo": "claude-code (tarea local)",
-  "pdf": null,
-  "datos": {
-   "afecta_recorrido": true,
-   "resumen": "Sábado 28 de noviembre de 09:30 a 11:00 aprox., corte de tráfico por un evento deportivo en Bouzas que afecta a L10, L15B, L15C, C3d y C3i. El aviso ya no trae PDF ni dice qué calles se cortan ni por dónde van las líneas: desvío sin dibujar.",
-   "vigencia": {
-    "desde": "2026-11-28",
-    "hasta": "2026-11-28",
-    "hora_inicio": "09:30",
-    "hora_fin": "11:00"
-   },
-   "tramos": [],
-   "recortes": [],
-   "paradas_anuladas": [],
-   "ocasional": null
-  }
  }
 }

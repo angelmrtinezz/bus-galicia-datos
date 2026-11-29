@@ -1,35 +1,6 @@
 {
- "comprobado": "2026-11-28T23:54:18.168Z",
+ "comprobado": "2026-11-29T01:28:41.760Z",
  "desvios": [
-  {
-   "a": 4048,
-   "t": "CORTE TRÁFICO BEMBRIVE CARRERA NOCTURNA",
-   "desde": "2026-11-28",
-   "hasta": "2026-11-28",
-   "l": [
-    "14",
-    "6"
-   ],
-   "dib": [],
-   "sin": [],
-   "par": []
-  },
-  {
-   "a": 4049,
-   "t": "CORTE DE TRÁFICO - CARRERA \" ÉRGUETE E CORRE\"",
-   "desde": "2026-11-28",
-   "hasta": "2026-11-28",
-   "l": [
-    "15C",
-    "C3d",
-    "C3i",
-    "15B",
-    "10"
-   ],
-   "dib": [],
-   "sin": [],
-   "par": []
-  },
   {
    "a": 4047,
    "t": "CORTE TRÁFICO ZONA BAGUNDA",
@@ -172,8 +143,6 @@
   }
  ],
  "informe": [
-  "Aviso 4048 «CORTE TRÁFICO BEMBRIVE CARRERA NOCTURNA»: cambiadas —; sin poder comprobar —; paradas anuladas —.",
-  "Aviso 4049 «CORTE DE TRÁFICO - CARRERA \" ÉRGUETE E CORRE\"»: cambiadas —; sin poder comprobar —; paradas anuladas —.",
   "Aviso 4047 «CORTE TRÁFICO ZONA BAGUNDA»: ha cambiado y está sin volver a leer (solo se marcan sus líneas).",
   "Aviso 4043 «SERVICIO ESPECIAL BUS NADAL 2026-2027»: ha cambiado y está sin volver a leer (solo se marcan sus líneas).",
   "Aviso 4039 «REAPERTURA PARCIAL AL TRÁFICO EN PABLO IGLESIAS»: ha cambiado y está sin volver a leer (solo se marcan sus líneas).",
