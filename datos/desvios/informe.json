@@ -1,22 +1,6 @@
 {
- "comprobado": "2026-12-02T08:44:15.095Z",
+ "comprobado": "2026-12-02T15:13:18.361Z",
  "desvios": [
-  {
-   "a": 4080,
-   "t": "CORTE DE TRÁFICO EN BEADE",
-   "desde": "2026-12-01",
-   "hasta": "2026-12-05",
-   "l": [
-    "27",
-    "6"
-   ],
-   "dib": [],
-   "sin": [
-    "27",
-    "6"
-   ],
-   "par": []
-  },
   {
    "a": 4047,
    "t": "CORTE TRÁFICO ZONA BAGUNDA",
@@ -159,7 +143,6 @@
   }
  ],
  "informe": [
-  "Aviso 4080 «CORTE DE TRÁFICO EN BEADE»: sin leer (solo se marcan sus líneas).",
   "Aviso 4047 «CORTE TRÁFICO ZONA BAGUNDA»: ha cambiado y está sin volver a leer (solo se marcan sus líneas).",
   "Aviso 4043 «SERVICIO ESPECIAL BUS NADAL 2026-2027»: ha cambiado y está sin volver a leer (solo se marcan sus líneas).",
   "Aviso 4039 «REAPERTURA PARCIAL AL TRÁFICO EN PABLO IGLESIAS»: ha cambiado y está sin volver a leer (solo se marcan sus líneas).",
