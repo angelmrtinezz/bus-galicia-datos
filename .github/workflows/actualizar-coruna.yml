@@ -1,0 +1,84 @@
+# Robot de los horarios de A CORUÑA para la app Paradiña. Va APARTE del de Vigo
+# (actualizar-horarios.yml), que no se toca.
+#
+# Una vez al día:
+#  1. descarga el GTFS del Concello da Coruña (datos.coruna.gal, CC BY 4.0; lo genera Tranvías);
+#  2. lo compila con el MISMO compilador que Vigo y lo arregla para Coruña (scripts/coruna/);
+#  3. si es válido y ha cambiado (o hace 7 días que no se publica: se quitan los días pasados),
+#     lo publica en datos/coruna/, de donde lo descarga la app cuando está en A Coruña.
+# Si algo falla, no publica nada y la app sigue con los horarios que tiene.
+#
+# Comparte «concurrency» con el de Vigo: nunca corren a la vez (no chocan al publicar).
+# A las 01:47 UTC, lejos de las ejecuciones de Vigo (cada 3 h a y 17).
+
+name: Actualizar horarios Coruña
+
+on:
+  schedule:
+    - cron: '47 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-horarios
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Descargar GTFS de Coruña
+        run: |
+          # La dirección del FTP público (con su usuario y contraseña públicos) la da el portal.
+          BASE=$(curl -fsSL --retry 4 --retry-delay 20 \
+            "https://datos.coruna.gal/api/3/action/resource_show?id=b193bb8d-03a8-4bd5-b592-b21f8ac6edc0" | jq -r '.result.url')
+          echo "::add-mask::$BASE"
+          curl -fsSL --retry 4 --retry-delay 20 -o gtfs-coruna.zip "${BASE%/}/gtfs/busurbano-coruna-es.zip"
+          ls -l gtfs-coruna.zip
+          echo "HASH=$(sha256sum gtfs-coruna.zip | cut -d' ' -f1)" >> "$GITHUB_ENV"
+
+      - name: ¿Hace falta publicar?
+        id: decidir
+        run: |
+          ANTES=$(jq -r '.hashGtfs // ""' datos/coruna/version.json 2>/dev/null || echo "")
+          GENERADO=$(jq -r '.generado // ""' datos/coruna/version.json 2>/dev/null || echo "")
+          EDAD=999
+          if [ -n "$GENERADO" ]; then EDAD=$(( ( $(date +%s) - $(date -d "$GENERADO" +%s) ) / 86400 )); fi
+          if [ "$ANTES" = "$HASH" ] && [ "$EDAD" -lt 7 ]; then
+            echo "GTFS igual y publicado hace $EDAD días: nada que hacer."
+            echo "publicar=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "publicar=si" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Compilar
+        if: steps.decidir.outputs.publicar == 'si'
+        env:
+          COMPILADOR: scripts/compilar-gtfs.mjs
+        run: |
+          rm -rf gtfs-coruna && unzip -o -q gtfs-coruna.zip -d gtfs-coruna
+          node scripts/coruna/datos-coruna.mjs gtfs-coruna datos/coruna
+          node scripts/coruna/escribir-version.mjs "$HASH"
+
+      - name: Publicar
+        if: steps.decidir.outputs.publicar == 'si'
+        run: |
+          git config user.name "bus-galicia-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos/coruna/
+          if git diff --cached --quiet; then
+            echo "Sin cambios que publicar."
+          else
+            git commit -m "Coruña: horarios $(jq -r '.desde + " → " + .hasta' datos/coruna/version.json)"
+            git pull --rebase
+            git push
+          fi
