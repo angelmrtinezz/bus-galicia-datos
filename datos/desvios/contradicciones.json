@@ -11,5 +11,11 @@
    "17": "el tiempo real da buses de la 17 en la parada anulada 3230",
    "5B": "el tiempo real da buses de la 5B en la parada anulada 5530"
   }
+ },
+ "4080": {
+  "huella": "873e1eae809a238931426c66c59a9afd",
+  "lineas": {
+   "6": "el tiempo real da buses de la 6 en la parada anulada 3920"
+  }
  }
 }
