@@ -89,6 +89,35 @@ const stops = leerCsv('stops.txt');
 const nombreLargo = new Map(stops.map((s) => [Number(s.stop_id), limpiar(s.stop_desc) || limpiar(s.stop_name)]));
 for (const p of h.paradas) p[1] = nombreLargo.get(p[0]) ?? p[1];
 
+// ---------- 2b) Sentido de cada recorrido (direction_id del GTFS) ----------
+// Es el mismo «sentido» (0/1) que da iTranvías con la posición GPS de cada bus (comprobado con buses
+// reales: 24 de 25). La app lo usa para saber qué buses del GPS van por cada recorrido.
+// h.sentidos[i] = sentido del patrón i (null si no se sabe). La app de Vigo no lo tiene ni lo usa.
+{
+  const rutas = new Map(leerCsv('routes.txt').map((r) => [r.route_id, limpiar(r.route_short_name)]));
+  const viaje = new Map(leerCsv('trips.txt').map((t) => [t.trip_id, t]));
+  const paradasDeViaje = new Map();
+  for (const st of leerCsv('stop_times.txt')) {
+    (paradasDeViaje.get(st.trip_id) ?? paradasDeViaje.set(st.trip_id, []).get(st.trip_id)).push([Number(st.stop_sequence), Number(st.stop_id)]);
+  }
+  const votos = new Map(); // «línea|paradas» → { '0': n, '1': n }
+  for (const [tripId, lista] of paradasDeViaje) {
+    const t = viaje.get(tripId);
+    if (!t || t.direction_id === '') continue;
+    lista.sort((a, b) => a[0] - b[0]);
+    const clave = `${rutas.get(t.route_id)}|${lista.map((x) => x[1]).join(',')}`;
+    const v = votos.get(clave) ?? votos.set(clave, {}).get(clave);
+    v[t.direction_id] = (v[t.direction_id] ?? 0) + 1;
+  }
+  h.sentidos = h.patrones.map((p) => {
+    const v = votos.get(`${p.l}|${p.p.map((i) => h.paradas[i][0]).join(',')}`);
+    if (!v) return null;
+    return Number(Object.entries(v).sort((a, b) => b[1] - a[1])[0][0]);
+  });
+  const sin = h.sentidos.filter((s) => s === null).length;
+  console.log(`Coruña: sentido conocido en ${h.sentidos.length - sin} de ${h.sentidos.length} recorridos`);
+}
+
 // ---------- 3) Destinos legibles ----------
 // Rótulo del GTFS → nombre normal. Lo que no esté aquí se deja como viene.
 const DESTINOS = {
