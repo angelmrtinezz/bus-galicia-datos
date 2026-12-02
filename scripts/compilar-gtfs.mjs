@@ -129,7 +129,12 @@ for (const cd of leerCsv('calendar_dates.txt')) {
 // acababan ese mismo día y la app se habría quedado sin rutas. Por eso alargamos DIAS_RESERVA días
 // repitiendo el mismo día de la semana anterior. En cuanto llega el GTFS nuevo, manda el oficial
 // (estos días se vuelven a calcular en cada compilación y nunca pisan un día que traiga el GTFS).
+// Si el Concello tarda más de una semana (pasó el 02-12-2026: GTFS hasta el 26-11), contamos los días
+// también desde HOY, para que siempre haya al menos una semana por delante. Con un tope, para no
+// estirar indefinidamente unos horarios viejos.
 const DIAS_RESERVA = 7;
+const DIAS_RESERVA_DESDE_HOY = 7;
+const DIAS_RESERVA_MAX = 28;
 const claveDia = (d) => d.toISOString().slice(0, 10).replace(/-/g, '');
 const diaUTC = (f) => new Date(`${f.slice(0, 4)}-${f.slice(4, 6)}-${f.slice(6, 8)}T12:00:00Z`);
 const conServicio = Object.keys(fechas)
@@ -143,7 +148,10 @@ const laborableTipo = laborables.filter((f) => !pareceFestivo(f)).at(-1);
 const diasReserva = [];
 if (conServicio.length) {
   const d = diaUTC(conServicio.at(-1));
-  for (let k = 0; k < DIAS_RESERVA; k++) {
+  const hasta = diaUTC(claveDia(new Date()));
+  hasta.setUTCDate(hasta.getUTCDate() + DIAS_RESERVA_DESDE_HOY);
+  const nDias = Math.min(DIAS_RESERVA_MAX, Math.max(DIAS_RESERVA, Math.round((hasta - d) / 86400000)));
+  for (let k = 0; k < nDias; k++) {
     d.setUTCDate(d.getUTCDate() + 1);
     const f = claveDia(d);
     if (fechas[f]?.size) continue;
