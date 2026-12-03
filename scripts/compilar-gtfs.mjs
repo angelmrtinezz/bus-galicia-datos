@@ -166,6 +166,27 @@ if (conServicio.length) {
 }
 if (diasReserva.length) console.log(`Días de reserva (copiados de la semana anterior): ${diasReserva.join(', ')}`);
 
+// --- Días de reserva HACIA ATRÁS, por si el GTFS nuevo empieza después de hoy ---
+// El 03-12-2026 el Concello publicó un GTFS que empezaba el 04-12 y la app se quedó sin horarios
+// el resto del día 3. Si el primer día con servicio es posterior a hoy, rellenamos los días que faltan
+// (desde ayer, por la diferencia de hora UTC/Madrid) con el mismo día de la semana SIGUIENTE.
+const diasReservaAntes = [];
+if (conServicio.length) {
+  const d = diaUTC(claveDia(new Date()));
+  d.setUTCDate(d.getUTCDate() - 1);
+  for (let f = claveDia(d); f < conServicio[0]; d.setUTCDate(d.getUTCDate() + 1), f = claveDia(d)) {
+    if (fechas[f]?.size) continue;
+    const semanaDespues = new Date(d);
+    semanaDespues.setUTCDate(semanaDespues.getUTCDate() + 7);
+    let ref = claveDia(semanaDespues);
+    if (fechas[ref]?.size && pareceFestivo(ref) && laborableTipo) ref = laborableTipo;
+    if (!fechas[ref]?.size) continue;
+    fechas[f] = new Set(fechas[ref]);
+    diasReservaAntes.push(f);
+  }
+}
+if (diasReservaAntes.length) console.log(`Días de reserva antes del GTFS (copiados de la semana siguiente): ${diasReservaAntes.join(', ')}`);
+
 // --- Líneas y viajes ---
 const rutasGtfs = leerCsv('routes.txt');
 const lineas = new Map(rutasGtfs.map((r) => [r.route_id, limpiar(r.route_short_name)]));
