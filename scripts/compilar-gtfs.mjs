@@ -455,10 +455,58 @@ function simplificar(pts) {
   return pts.filter((_, k) => conservar[k]);
 }
 
+// El Concello a veces asigna a un viaje el trazado de OTRO recorrido (GTFS del 07-12-2026: 163 de
+// 685 recorridos, en 26 líneas, apuntaban a un shape_id equivocado y se dibujaban en línea recta).
+// Si el trazado asignado no pasa por sus paradas, buscamos entre todos el que mejor encaja.
+const CERCA_GRADOS = 80 / 111320;
+const puntoParada = (s) => [0, paradas[s][2], paradas[s][3]];
+// Parte de las paradas que caen a menos de 80 m del trazado, recorriéndolo en orden como se hace
+// más abajo (así no vale el de la misma calle en sentido contrario). 0 si queda por debajo de `minimo`.
+function encaje(pts, ps, minimo = 0) {
+  let fuera = 0;
+  let desde = 0;
+  const maxFuera = ps.length * (1 - minimo);
+  for (const s of ps) {
+    const q = puntoParada(s);
+    let mejor = desde, mejorD = Infinity;
+    for (let k = desde; k < Math.min(pts.length, desde + 600); k++) {
+      const d = distPlano(pts[k], q);
+      if (d < mejorD) [mejor, mejorD] = [k, d];
+    }
+    // Líneas circulares: igual que abajo, el primer punto casi tan cerca como el mejor.
+    for (let k = desde; k < mejor; k++) {
+      if (distPlano(pts[k], q) <= mejorD + 15 / 111320) { mejor = k; break; }
+    }
+    desde = mejor;
+    if (mejorD > CERCA_GRADOS && ++fuera > maxFuera) return 0;
+  }
+  return 1 - fuera / ps.length;
+}
+let trazadosCorregidos = 0;
+function trazadosDe(p) {
+  const ids = formaDePatron.get(p);
+  if (ids.length !== 1) return ids; // lanzaderas: se dejan como están
+  const extremos = (pts) => distPlano(pts[0], puntoParada(p.p[0])) + distPlano(pts.at(-1), puntoParada(p.p.at(-1)));
+  const propio = puntosForma.get(ids[0]) ?? [];
+  let mejorE = propio.length ? encaje(propio, p.p) : 0;
+  if (mejorE >= 0.9) return ids;
+  let mejor = ids[0];
+  let mejorX = propio.length ? extremos(propio) : Infinity;
+  for (const [id, pts] of puntosForma) {
+    const e = encaje(pts, p.p, mejorE);
+    if (!e || e < mejorE) continue;
+    // A igual encaje, el que empieza y acaba más cerca de la primera y la última parada.
+    const x = extremos(pts);
+    if (e > mejorE || (mejor !== ids[0] && x < mejorX)) [mejor, mejorE, mejorX] = [id, e, x]; // empate: gana el suyo
+  }
+  if (mejor !== ids[0]) trazadosCorregidos++;
+  return [mejor];
+}
+
 let totalPuntos = 0;
 const formas = resultado.patrones.map((p) => {
   // Varios trazados seguidos (lanzaderas que siguen la vuelta al campus): se ponen uno tras otro.
-  const pts = formaDePatron.get(p).flatMap((id) => puntosForma.get(id) ?? []);
+  const pts = trazadosDe(p).flatMap((id) => puntosForma.get(id) ?? []);
   if (pts.length < 2) return null;
   // Posición de cada parada en el trazado (avanzando siempre hacia delante).
   const posParadas = [];
@@ -506,7 +554,8 @@ const jsonFormas = JSON.stringify({ generado: resultado.generado, formas });
 writeFileSync(salidaFormas, jsonFormas);
 console.log(
   `formas.json: ${(jsonFormas.length / 1024 / 1024).toFixed(2)} MB · ${totalPuntos} puntos · ` +
-    `${formas.filter(Boolean).length}/${formas.length} patrones con trazado`,
+    `${formas.filter(Boolean).length}/${formas.length} patrones con trazado` +
+    (trazadosCorregidos ? ` · ${trazadosCorregidos} con el trazado del GTFS equivocado, corregidos` : ''),
 );
 
 const nViajes = resultado.patrones.reduce((n, p) => n + p.v.length, 0);
