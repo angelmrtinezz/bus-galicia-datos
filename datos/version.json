@@ -1,8 +1,8 @@
 {
   "formato": 1,
-  "generado": "2026-12-07T07:52:51.318Z",
+  "generado": "2026-12-07T14:51:20.294Z",
   "hashGtfs": "607cc15a0d18b9e0528f7c6687e66ad496cefd414ed78b60b29a6e5ec5eb2cc5",
-  "hashContenido": "343ce0cb0b28304189fbe2c2e5ceebddf559f96e4c30653b7b096847761853fa",
+  "hashContenido": "59d78eec96d7dd55592d2aafe4aca440c80c07ac9a68af8d7f59302eec16ef0c",
   "desvios": 6,
   "desde": "20261206",
   "hasta": "20261221",
@@ -14,7 +14,7 @@
     },
     "formas": {
       "nombre": "formas.json",
-      "bytes": 438110
+      "bytes": 496824
     }
   },
   "fuente": "GTFS de Vitrasa · Concello de Vigo (Open Data Commons Attribution License)"
