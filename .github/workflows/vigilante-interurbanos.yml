@@ -1,0 +1,73 @@
+# Vigilante de los INTERURBANOS de Paradiña: cada 2 horas comprueba los horarios publicados de los
+# buses de la Xunta, que sus rutas se dibujan bien en el mapa, que hay buses hoy y que su robot
+# funciona (scripts/vigilante/revisar-interurbanos.mjs). Va APARTE del vigilante de Vigo.
+#
+# Si algo FALLA, abre la incidencia «Vigilante: los interurbanos van mal» con la etiqueta
+# «vigilante-interurbanos» (GitHub manda un correo). Solo vuelve a escribir si cambia lo que falla.
+# Se cierra sola cuando todo vuelve a ir bien.
+# El arreglador de interurbanos (tarea local de Claude Code en el PC) recoge esa incidencia.
+# OJO: GitHub solo ejecuta los programados desde main; hasta que se fusione la rama no corre solo.
+name: Vigilante interurbanos
+
+on:
+  schedule:
+    - cron: '23 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+concurrency:
+  group: vigilante-interurbanos
+  cancel-in-progress: false
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Revisar
+        id: revisar
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/vigilante/revisar-interurbanos.mjs salida-vigilante
+
+      - name: Resumen
+        if: always()
+        run: cat salida-vigilante/informe.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Abrir, actualizar o cerrar la incidencia
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITULO="Vigilante: los interurbanos van mal"
+          ESTADO=$(jq -r '.estado' salida-vigilante/informe.json)
+          # Huella = qué comprobaciones fallan; solo se avisa de nuevo si cambia.
+          HUELLA=$(jq -r '[.comprobaciones[] | select(.ok == false and .nivel == "fallo") | .id] | join(",")' salida-vigilante/informe.json)
+          ABIERTA=$(gh issue list --state open --label vigilante-interurbanos --json number --jq '.[0].number // empty')
+          if [ "$ESTADO" = "fallo" ]; then
+            gh label create vigilante-interurbanos --color 0E8A16 --description "Abierta por el vigilante de interurbanos" --force >/dev/null
+            CUERPO=$(printf '%s\n\nEjecución: %s\n\nEl arreglador de interurbanos lo investigará la próxima vez que esté encendido el PC.\n\n<!-- huella:%s -->' \
+              "$(cat salida-vigilante/informe.md)" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" "$HUELLA")
+            if [ -z "$ABIERTA" ]; then
+              gh issue create --title "$TITULO" --label vigilante-interurbanos --body "$CUERPO"
+            else
+              ANTES=$(gh issue view "$ABIERTA" --json body --jq '.body' | grep -o 'huella:[^ ]*' | sed 's/huella://')
+              gh issue edit "$ABIERTA" --body "$CUERPO"
+              if [ "$ANTES" != "$HUELLA" ]; then
+                gh issue comment "$ABIERTA" --body "Ha cambiado lo que falla: ahora **$HUELLA** (antes $ANTES)."
+              fi
+            fi
+          elif [ -n "$ABIERTA" ]; then
+            gh issue close "$ABIERTA" --comment "$(printf 'Todo vuelve a funcionar.\n\n%s' "$(cat salida-vigilante/informe.md)")"
+          fi

@@ -5,7 +5,8 @@
 #  1. descarga el GTFS «Autobuses Xunta de Galicia» del Punto de Acceso Nacional (NAP), con la clave
 #     de la cuenta del NAP guardada como secreto NAP_API_KEY (Settings → Secrets → Actions);
 #  2. lo recorta al área de Vigo y lo compila con el MISMO compilador que Vigo (scripts/interurbanos/);
-#  3. si es válido y ha cambiado (o hace 7 días que no se publica: se quitan los días pasados),
+#  3. revisa que los trazados del mapa están bien (scripts/interurbanos/revisar-trazados.mjs);
+#  4. si es válido y ha cambiado (o hace 7 días que no se publica: se quitan los días pasados),
 #     lo publica en datos/interurbanos/, de donde lo descarga la app.
 # Si algo falla, no publica nada y la app sigue con los horarios que tiene.
 #
@@ -83,6 +84,8 @@ jobs:
           rm -rf gtfs-xunta && unzip -o -q gtfs-xunta.zip -d gtfs-xunta
           node --max-old-space-size=6144 scripts/interurbanos/datos-interurbanos.mjs gtfs-xunta datos/interurbanos
           node scripts/interurbanos/escribir-version.mjs "$HASH"
+          # Trazados del mapa bien dibujados (sin rectas ni vueltas falsas): si no, NO se publica.
+          node scripts/interurbanos/revisar-trazados.mjs datos/interurbanos
 
       - name: Publicar
         if: steps.decidir.outputs.publicar == 'si'
