@@ -142,17 +142,20 @@ try {
     recorte.set(trip, [l[0][0] > ini, l[l.length - 1][0] < fin]);
   }
   const rutaDeViaje = new Map();
+  const shapeDeViaje = new Map(); // trip_id → shape_id (para los trazados del mapa, ver «Trazados»)
 
   // Viajes → rutas, servicios y trazados que hacen falta.
   const rutas = new Set();
   const servicios = new Set();
   const trazados = new Set();
+  const puntosShape = new Map(); // shape_id → [[secuencia, lat, lon], ...]
   const wTrips = escritor('gtfs/trips.txt', await (async () => {
     const lineas = [];
     const cab = await recorrer('trips.txt', (t, l) => {
       if (!viajes.has(t.trip_id)) return;
       if (ES_ESCOLAR(codigoDeRuta.get(t.route_id) ?? '')) { viajes.delete(t.trip_id); return; }
       rutaDeViaje.set(t.trip_id, codigoDeRuta.get(t.route_id));
+      if (t.shape_id) shapeDeViaje.set(t.trip_id, t.shape_id);
       rutas.add(t.route_id);
       servicios.add(t.service_id);
       if (t.shape_id) trazados.add(t.shape_id);
@@ -175,10 +178,15 @@ try {
   }
   // stops: las del área que usa algún viaje.
   const paradasUsadas = new Set();
+  const ordenParadas = []; // stop_id de cada parada, en el orden de horarios.json
   for (const trip of viajes) for (const [, , s] of enArea.get(trip)) paradasUsadas.add(s);
   {
     const w = escritor('gtfs/stops.txt', cabStops);
-    await recorrer('stops.txt', (s, l) => { if (paradasUsadas.has(s.stop_id)) w.write(l + '\n'); });
+    await recorrer('stops.txt', (s, l) => {
+      if (!paradasUsadas.has(s.stop_id)) return;
+      w.write(l + '\n');
+      ordenParadas.push(s.stop_id); // el compilador numera las paradas en este mismo orden
+    });
     await cerrar(w);
   }
   // routes, calendar, agency, shapes.
@@ -206,7 +214,13 @@ try {
   writeFileSync(join(gtfsRecortado, 'calendar_dates.txt'), existsSync(cd) ? readFileSync(cd) : 'service_id,date,exception_type\n');
   {
     const w = escritor('gtfs/shapes.txt', await recorrer('shapes.txt', () => {}));
-    await recorrer('shapes.txt', (s, l) => { if (trazados.has(s.shape_id)) w.write(l + '\n'); });
+    await recorrer('shapes.txt', (s, l) => {
+      if (!trazados.has(s.shape_id)) return;
+      w.write(l + '\n');
+      let lista = puntosShape.get(s.shape_id);
+      if (!lista) puntosShape.set(s.shape_id, (lista = []));
+      lista.push([Number(s.shape_pt_sequence), Number(s.shape_pt_lat), Number(s.shape_pt_lon)]);
+    });
     await cerrar(w);
   }
   console.log(
@@ -217,7 +231,8 @@ try {
   // ---------- 2) Compilar con el programa de Vigo ----------
   execFileSync(process.execPath, ['--max-old-space-size=4096', compilador, gtfsRecortado, join(tmp, 'horarios.json')], { stdio: 'inherit' });
   var h = JSON.parse(readFileSync(join(tmp, 'horarios.json'), 'utf8'));
-  var formas = JSON.parse(readFileSync(join(tmp, 'formas.json'), 'utf8'));
+  // El formas.json del compilador NO se usa: los trazados se hacen aquí (ver «Trazados», abajo).
+  var formas = trazadosInterurbanos(h, ordenParadas, viajes, enArea, rutaDeViaje, shapeDeViaje, puntosShape);
 
   // Concello de cada parada (para buscar «Baiona», «Cangas»…).
   const ineDeNumero = new Map();
@@ -337,3 +352,233 @@ console.log(
     `${diasDe.size} servicios → ${grupoDeClave.size} grupos · ${fechas.length} fechas (${fechas[0]}–${fechas.at(-1)}) · ` +
     `${quitados} viajes solo de fechas pasadas quitados · ${Object.keys(lineas).length} líneas`,
 );
+
+// ---------- Trazados (formas.json) ----------
+// Mismo formato que el de Vigo: por patrón, { c: puntos en incrementos de 1e-5 grados, i: posición de
+// cada parada en esos puntos (-1 = no encaja) }. Se hace aquí y no con el compilador porque los
+// trazados de la Xunta son muy distintos de los de Vitrasa:
+//  · Tienen puntos cada pocos metros y los viajes son largos: el compilador busca cada parada en los
+//    600 puntos siguientes a la anterior y en tramos largos (Rande, autovías) no llegaba → el mapa
+//    unía las paradas en línea recta (Cangas – Vigo, Ponteareas…).
+//  · Los viajes se recortan al área, pero el trazado es el del viaje entero (desde Santiago, Ourense…).
+// Aquí cada parada se coloca en el trazado con un ajuste de todo el recorrido a la vez (programación
+// dinámica): las paradas van en orden, cada una en la pasada del bus que mejor le encaja, sin límite
+// de distancia. Si el trazado del viaje no pasa por sus paradas, se prueba con los demás de la línea.
+function trazadosInterurbanos(h, ordenParadas, viajes, enArea, rutaDeViaje, shapeDeViaje, puntosShape) {
+  const COS = Math.cos((42.2 * Math.PI) / 180);
+  const M = 111320; // metros por grado de latitud
+  const CERCA = 150; // m: la parada «está» en el trazado
+  const LEJOS = 500; // m: más lejos, ese tramo se une en línea recta (-1)
+
+  // Trazados en metros (x, y), ordenados por secuencia.
+  const trazado = new Map();
+  for (const [id, lista] of puntosShape) {
+    lista.sort((a, b) => a[0] - b[0]);
+    const n = lista.length;
+    const x = new Float64Array(n), y = new Float64Array(n), acum = new Float64Array(n);
+    for (let k = 0; k < n; k++) {
+      x[k] = lista[k][2] * M * COS;
+      y[k] = lista[k][1] * M;
+      if (k) acum[k] = acum[k - 1] + Math.hypot(x[k] - x[k - 1], y[k] - y[k - 1]);
+    }
+    trazado.set(id, { lista, x, y, acum, n });
+  }
+
+  // Trazados candidatos de cada patrón: los de sus viajes y, de reserva, todos los de su línea.
+  const idxDeStop = new Map(ordenParadas.map((s, i) => [s, i]));
+  const porClave = new Map(); // 'línea|paradas' → Map(shape_id → viajes)
+  const porLinea = new Map(); // línea → Set(shape_id)
+  for (const trip of viajes) {
+    const sh = shapeDeViaje.get(trip);
+    if (!sh || !trazado.has(sh)) continue;
+    const codigo = rutaDeViaje.get(trip);
+    const clave = `${codigo}|${enArea.get(trip).map((e) => idxDeStop.get(e[2])).join(',')}`;
+    const m = porClave.get(clave) ?? porClave.set(clave, new Map()).get(clave);
+    m.set(sh, (m.get(sh) ?? 0) + 1);
+    (porLinea.get(codigo) ?? porLinea.set(codigo, new Set()).get(codigo)).add(sh);
+  }
+
+  /** Coloca las paradas (x, y en metros) en el trazado t. Devuelve posiciones y distancias. */
+  function ajustar(t, ps) {
+    // Candidatos por parada: el punto más cercano de cada «pasada» del bus a menos de CERCA m
+    // (y siempre el más cercano de todos, por si ninguna pasada llega).
+    const cands = ps.map(([px, py]) => {
+      const lista = [];
+      let mejorK = 0, mejorD = Infinity, enPasada = false, pasK = 0, pasD = Infinity;
+      for (let k = 0; k < t.n; k++) {
+        const d = Math.hypot(t.x[k] - px, t.y[k] - py);
+        if (d < mejorD) { mejorD = d; mejorK = k; }
+        if (d <= CERCA) {
+          if (!enPasada || d < pasD) { pasK = k; pasD = d; }
+          enPasada = true;
+        } else if (enPasada) {
+          lista.push([pasK, pasD]);
+          enPasada = false; pasD = Infinity;
+        }
+      }
+      if (enPasada) lista.push([pasK, pasD]);
+      if (!lista.some((c) => c[0] === mejorK)) lista.push([mejorK, mejorD]);
+      return lista.sort((a, b) => a[0] - b[0]);
+    });
+    // Programación dinámica: mínimo de la suma de distancias con las posiciones en orden.
+    // Un poco de coste por metro recorrido desempata a favor del recorrido más corto (no dar una vuelta
+    // de más cuando el bus pasa dos veces por el mismo sitio).
+    const POR_METRO = 0.002;
+    const coste = [], previo = [];
+    coste.push(cands[0].map((c) => c[1]));
+    previo.push(cands[0].map(() => -1));
+    for (let j = 1; j < ps.length; j++) {
+      const cj = [], pj = [];
+      for (const [k, d] of cands[j]) {
+        let mejor = Infinity, arg = -1;
+        cands[j - 1].forEach(([k0], a) => {
+          if (k0 > k || coste[j - 1][a] === Infinity) return;
+          const v = coste[j - 1][a] + POR_METRO * (t.acum[k] - t.acum[k0]);
+          if (v < mejor) { mejor = v; arg = a; }
+        });
+        cj.push(mejor + d);
+        pj.push(arg);
+      }
+      coste.push(cj);
+      previo.push(pj);
+    }
+    const ult = ps.length - 1;
+    let a = coste[ult].indexOf(Math.min(...coste[ult]));
+    if (a < 0 || coste[ult][a] === Infinity) return null;
+    const pos = new Array(ps.length), dist = new Array(ps.length);
+    for (let j = ult; j >= 0; j--) {
+      [pos[j], dist[j]] = cands[j][a];
+      a = previo[j][a];
+    }
+    const cerca = dist.filter((d) => d <= CERCA).length;
+    return { pos, dist, cerca, suma: dist.reduce((s, d) => s + Math.min(d, 2000), 0) };
+  }
+
+  // Puntos sueltos: [x, y, lat, lon].
+  const punto = (t, k) => [t.x[k], t.y[k], t.lista[k][1], t.lista[k][2]];
+  const dPts = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const largo = (pts) => pts.reduce((s, q, k) => (k ? s + dPts(pts[k - 1], q) : 0), 0);
+  // Entre dos paradas seguidas el trazado da una vuelta que no tiene sentido (la Xunta tiene trazados
+  // así: al salir de la Estación Intermodal de Vigo dan una vuelta de ~20 km por Teis y Lavadores).
+  const esRodeo = (pts) => pts.length > 1 && largo(pts) > 3 * dPts(pts[0], pts.at(-1)) + 2000;
+
+  /** Quita las vueltas: si el trazado vuelve a pasar a menos de 40 m de donde ya pasó, se corta ahí. */
+  function quitarBucles(pts) {
+    const acum = [0];
+    for (let k = 1; k < pts.length; k++) acum.push(acum[k - 1] + dPts(pts[k - 1], pts[k]));
+    const res = [];
+    for (let i = 0; i < pts.length; i++) {
+      res.push(pts[i]);
+      for (let j = pts.length - 1; j > i + 1 && acum[j] - acum[i] > 1500; j--) {
+        if (dPts(pts[i], pts[j]) < 40) { i = j - 1; break; }
+      }
+    }
+    return res;
+  }
+
+  /** El camino más corto entre dos puntos que tenga algún otro trazado (null si ninguno lo hace bien). */
+  function prestar(a, b, radio) {
+    const maximo = 2 * dPts(a, b) + 1500;
+    let mejor = null, mejorL = Infinity;
+    for (const t of trazado.values()) {
+      let k1 = -1;
+      for (let k = 0; k < t.n; k++) {
+        if (Math.hypot(t.x[k] - a[0], t.y[k] - a[1]) < radio) k1 = k;
+        else if (k1 >= 0 && Math.hypot(t.x[k] - b[0], t.y[k] - b[1]) < radio) {
+          const L = t.acum[k] - t.acum[k1];
+          if (L < mejorL && L <= maximo) [mejor, mejorL] = [[t, k1, k], L];
+          k1 = -1;
+        }
+      }
+    }
+    if (!mejor) return null;
+    const [t, k1, k2] = mejor;
+    const pts = [a];
+    for (let k = k1; k <= k2; k++) pts.push(punto(t, k));
+    pts.push(b);
+    return pts;
+  }
+
+  function simplificar(pts) {
+    // Douglas-Peucker (~8 m); se quedan siempre el primero y el último.
+    if (pts.length <= 2) return pts;
+    const conservar = new Uint8Array(pts.length);
+    conservar[0] = conservar[pts.length - 1] = 1;
+    const pila = [[0, pts.length - 1]];
+    while (pila.length) {
+      const [i, j] = pila.pop();
+      const [ax, ay] = pts[i], [bx, by] = pts[j];
+      const dx = bx - ax, dy = by - ay;
+      const l2 = dx * dx + dy * dy;
+      let max = 0, idx = -1;
+      for (let k = i + 1; k < j; k++) {
+        const u = l2 ? Math.max(0, Math.min(1, ((pts[k][0] - ax) * dx + (pts[k][1] - ay) * dy) / l2)) : 0;
+        const d = Math.hypot(pts[k][0] - (ax + u * dx), pts[k][1] - (ay + u * dy));
+        if (d > max) { max = d; idx = k; }
+      }
+      if (max > 8 && idx > 0) {
+        conservar[idx] = 1;
+        pila.push([i, idx], [idx, j]);
+      }
+    }
+    return pts.filter((_, k) => conservar[k]);
+  }
+
+  let cambiados = 0, rectas = 0, paradasLejos = 0, bucles = 0, prestados = 0, sinArreglo = 0;
+  const formas = h.patrones.map((p) => {
+    const ps = p.p.map((s) => [h.paradas[s][3] * M * COS, h.paradas[s][2] * M]);
+    const propios = [...(porClave.get(`${p.l}|${p.p.join(',')}`) ?? new Map())].sort((a, b) => b[1] - a[1]).map((e) => e[0]);
+    let mejor = null, mejorId = null;
+    const probar = (id) => {
+      const r = ajustar(trazado.get(id), ps);
+      if (r && (!mejor || r.cerca > mejor.cerca || (r.cerca === mejor.cerca && r.suma < mejor.suma - 1))) [mejor, mejorId] = [r, id];
+    };
+    for (const id of propios) probar(id);
+    // Si el suyo no pasa por todas sus paradas, se prueba con los demás trazados de la línea.
+    if (!mejor || mejor.cerca < ps.length) {
+      const antes = mejorId;
+      for (const id of porLinea.get(p.l) ?? []) if (!propios.includes(id)) probar(id);
+      if (antes !== null && mejorId !== antes) cambiados++;
+    }
+    if (!mejor) return null;
+    const t = trazado.get(mejorId);
+    const { pos, dist } = mejor;
+    const puntos = [punto(t, pos[0])];
+    const indices = [0];
+    for (let j = 1; j < pos.length; j++) {
+      let tramo = [];
+      for (let k = pos[j - 1]; k <= pos[j]; k++) tramo.push(punto(t, k));
+      if (esRodeo(tramo)) {
+        const sinBucles = quitarBucles(tramo);
+        if (!esRodeo(sinBucles)) { tramo = sinBucles; bucles++; }
+        else {
+          const otro = prestar(tramo[0], tramo.at(-1), 40) ?? prestar(tramo[0], tramo.at(-1), 100);
+          if (otro) { tramo = otro; prestados++; }
+          // Ni así: si las paradas están cerca (< 1 km), en recta, mejor que una vuelta falsa de 20 km.
+          // Más lejos se deja el trazado de la Xunta (alguna escolar da vueltas de verdad).
+          else if (dPts(tramo[0], tramo.at(-1)) < 1000) { tramo = [tramo[0], tramo.at(-1)]; sinArreglo++; }
+        }
+      }
+      if (tramo.length > 1) puntos.push(...simplificar(tramo).slice(1));
+      indices.push(puntos.length - 1);
+    }
+    const c = [];
+    let pLat = 0, pLon = 0;
+    for (const [, , lat, lon] of puntos) {
+      const iLat = Math.round(lat * 1e5), iLon = Math.round(lon * 1e5);
+      c.push(iLat - pLat, iLon - pLon);
+      pLat = iLat;
+      pLon = iLon;
+    }
+    const i = indices.map((ix, j) => (dist[j] > LEJOS ? -1 : ix));
+    paradasLejos += dist.filter((d) => d > CERCA).length;
+    rectas += i.filter((x) => x < 0).length;
+    return { c, i };
+  });
+  console.log(
+    `Trazados: ${formas.filter(Boolean).length}/${formas.length} patrones · ${cambiados} con el trazado de otro viaje ` +
+      `de la línea · ${paradasLejos} paradas a más de ${CERCA} m del trazado · ${rectas} a más de ${LEJOS} m (en recta) · ` +
+      `vueltas falsas: ${bucles} quitadas, ${prestados} con el camino de otra línea, ${sinArreglo} en recta`,
+  );
+  return { generado: h.generado, formas };
+}
