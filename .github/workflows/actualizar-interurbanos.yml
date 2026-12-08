@@ -11,7 +11,7 @@
 # Si algo falla, no publica nada y la app sigue con los horarios que tiene.
 #
 # Comparte «concurrency» con los otros robots: nunca corren a la vez (no chocan al publicar).
-# A las 02:37 UTC, lejos de los demás.
+# A las 02:37 UTC, lejos de los demás. (Probado el control de trazados en GitHub el 08-12-2026.)
 
 name: Actualizar horarios interurbanos
 
