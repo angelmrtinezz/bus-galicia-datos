@@ -19,12 +19,6 @@ on:
   schedule:
     - cron: '37 2 * * *'
   workflow_dispatch:
-  # Mientras el robot solo está en la rama `interurbanos` (GitHub no deja lanzarlo a mano si no está
-  # en main): al subir un cambio de este archivo a esa rama, se ejecuta y publica EN ESA RAMA (la web
-  # de datos se sirve desde main, así que la app publicada no ve nada).
-  push:
-    branches: [interurbanos]
-    paths: ['.github/workflows/actualizar-interurbanos.yml']
 
 permissions:
   contents: write
