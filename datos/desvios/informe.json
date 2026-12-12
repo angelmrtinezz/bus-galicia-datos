@@ -1,6 +1,37 @@
 {
- "comprobado": "2026-12-06T01:29:06.349Z",
+ "comprobado": "2026-12-12T11:01:32.831Z",
  "desvios": [
+  {
+   "a": 4085,
+   "t": "CORTE TRÁFICO DESFILE RONDALLAS DE VIGO",
+   "desde": "2026-12-12",
+   "hasta": "2026-12-12",
+   "l": [
+    "27",
+    "12A",
+    "4C",
+    "17",
+    "7",
+    "5B",
+    "11",
+    "4A",
+    "5A",
+    "12B"
+   ],
+   "dib": [],
+   "sin": [
+    "5B",
+    "4A",
+    "4C",
+    "7",
+    "12B",
+    "11",
+    "17",
+    "12A",
+    "27"
+   ],
+   "par": []
+  },
   {
    "a": 4047,
    "t": "CORTE TRÁFICO ZONA BAGUNDA",
@@ -143,6 +174,28 @@
   }
  ],
  "informe": [
+  "Aviso 4085, línea 5B → S. BADIA - TVA DE VIGO: sin dibujar (pasa por «Avenida das Camelias», cortada, y el aviso no dice por dónde va viniendo de su calle).",
+  "Aviso 4085, línea 4A → COIA por CAMELIAS: sin dibujar (pasa por «Avenida das Camelias», cortada, y el aviso no dice por dónde va viniendo de su calle).",
+  "Aviso 4085, línea 4A → ARAGÓN por URZÁIZ: sin dibujar (pasa por «Avenida das Camelias», cortada, y el aviso no dice por dónde va viniendo de su calle).",
+  "Aviso 4085, línea 4C → GREGORIO ESPINO por URZÁIZ: sin dibujar (pasa por «Avenida das Camelias», cortada, y el aviso no dice por dónde va viniendo de su calle).",
+  "Aviso 4085, línea 4C → COIA por CAMELIAS: sin dibujar (pasa por «Avenida das Camelias», cortada, y el aviso no dice por dónde va viniendo de su calle).",
+  "Aviso 4085, línea 5B → NAVIA por CASTELAO: sin dibujar (pasa por «Avenida das Camelias», cortada, y el aviso no dice por dónde va viniendo de su calle).",
+  "Aviso 4085, línea 7 → SOBREIRA por CAMELIAS: sin dibujar (pasa por «Avenida das Camelias», cortada, y el aviso no dice por dónde va viniendo de su calle).",
+  "Aviso 4085, línea 7 → ZAMANS por CAMELIAS: sin dibujar (pasa por «Avenida das Camelias», cortada, y el aviso no dice por dónde va viniendo de su calle).",
+  "Aviso 4085, línea 12B → HOSPITAL ALVARO CUNQUEIRO: sin dibujar (pasa por «Avenida das Camelias», cortada, y el aviso no dice por dónde va viniendo de su calle).",
+  "Aviso 4085, línea 11 → CABRAL por VIA TRANVIA: sin dibujar (pasa por «Avenida das Camelias», cortada, y el aviso no dice por dónde va viniendo de su calle).",
+  "Aviso 4085, línea 11 → CABRAL por STA MARINA: sin dibujar (pasa por «Avenida das Camelias», cortada, y el aviso no dice por dónde va viniendo de su calle).",
+  "Aviso 4085, línea 17 → MATAMÁ: sin dibujar (pasa por «Avenida das Camelias», cortada, y el aviso no dice por dónde va viniendo de su calle).",
+  "Aviso 4085, línea 17 → FREIXO: sin dibujar (pasa por «Avenida das Camelias», cortada, y el aviso no dice por dónde va viniendo de su calle).",
+  "Aviso 4085, línea 17 → S. BADIA - A GUÍA: sin dibujar (pasa por «Avenida das Camelias», cortada, y el aviso no dice por dónde va viniendo de su calle).",
+  "Aviso 4085, línea 17 → RÍOS - A GUÍA: sin dibujar (pasa por «Avenida das Camelias», cortada, y el aviso no dice por dónde va viniendo de su calle).",
+  "Aviso 4085, línea 12B → HOSPITAL MEIXOEIRO: sin dibujar (pasa por «Avenida das Camelias», cortada, y el aviso no dice por dónde va viniendo de su calle).",
+  "Aviso 4085, línea 7 → SEOANE por CAMELIAS: sin dibujar (pasa por «Avenida das Camelias», cortada, y el aviso no dice por dónde va viniendo de su calle).",
+  "Aviso 4085, línea 12A → HOSPITAL MEIXOEIRO: sin dibujar (pasa por «Avenida das Camelias», cortada, y el aviso no dice por dónde va viniendo de su calle).",
+  "Aviso 4085, línea 12A → MUIÑOS: sin dibujar (pasa por «Avenida das Camelias», cortada, y el aviso no dice por dónde va viniendo de su calle).",
+  "Aviso 4085, línea 27 → PRAZA DO REI: sin dibujar (pasa por «Avenida das Camelias», cortada, y el aviso no dice por dónde va viniendo de su calle).",
+  "Aviso 4085, línea 27 → BEADE por AVDA. CASTRELOS: sin dibujar (pasa por «Avenida das Camelias», cortada, y el aviso no dice por dónde va viniendo de su calle).",
+  "Aviso 4085 «CORTE TRÁFICO DESFILE RONDALLAS DE VIGO»: cambiadas —; sin poder comprobar 5B, 4A, 4C, 7, 12B, 11, 17, 12A, 27; paradas anuladas —.",
   "Aviso 4047 «CORTE TRÁFICO ZONA BAGUNDA»: ha cambiado y está sin volver a leer (solo se marcan sus líneas).",
   "Aviso 4043 «SERVICIO ESPECIAL BUS NADAL 2026-2027»: ha cambiado y está sin volver a leer (solo se marcan sus líneas).",
   "Aviso 4039 «REAPERTURA PARCIAL AL TRÁFICO EN PABLO IGLESIAS»: ha cambiado y está sin volver a leer (solo se marcan sus líneas).",
