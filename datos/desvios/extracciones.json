@@ -447,5 +447,88 @@
    "ocasional": null
   },
   "desactualizada": true
+ },
+ "4085": {
+  "huella": "5a2fe8d6fb01a02440d00a2009128706",
+  "fecha": "2026-12-12T11:00:35.256Z",
+  "modelo": "claude-code (tarea local)",
+  "pdf": "https://axenda-files.vigo.org/media/4085/159CORTETRAFICODESFILERONDALLASDEVIGO_GAL__es.pdf",
+  "datos": {
+   "afecta_recorrido": true,
+   "resumen": "Desfile de Rondallas: Avenida das Camelias cortada entre Praza da Independencia y Romil el sábado 12-12 de 18:00 a 20:00. Hacia Venezuela van por Regueiro, Gran Vía y Praza de España (la 27 sigue por Fernando Conde, Couto y Marqués de Alcedo; la 5A por Coruña, Eugenio Fadrique y Torrecedeira). Hacia Praza de América van por Hispanidade y Gran Vía.",
+   "vigencia": {
+    "desde": "2026-12-12",
+    "hasta": "2026-12-12",
+    "hora_inicio": "18:00",
+    "hora_fin": "20:00"
+   },
+   "tramos": [
+    {
+     "lineas": [],
+     "lineas_excluidas": [
+      "5A",
+      "27"
+     ],
+     "calle_cortada": "Avenida das Camelias",
+     "hacia": "Rúa de Venezuela",
+     "desde_calle": "Avenida das Camelias",
+     "itinerario": [
+      "Rúa Regueiro",
+      "Avenida da Gran Vía",
+      "Praza de España"
+     ],
+     "paradas_provisionales": []
+    },
+    {
+     "lineas": [
+      "27"
+     ],
+     "lineas_excluidas": [],
+     "calle_cortada": "Avenida das Camelias",
+     "hacia": "Rúa de Venezuela",
+     "desde_calle": "Avenida das Camelias",
+     "itinerario": [
+      "Rúa Regueiro",
+      "Avenida da Gran Vía",
+      "Praza de España",
+      "Rúa Fernando Conde",
+      "Rúa do Couto",
+      "Rúa Marqués Alcedo"
+     ],
+     "paradas_provisionales": []
+    },
+    {
+     "lineas": [
+      "5A"
+     ],
+     "lineas_excluidas": [],
+     "calle_cortada": "Avenida das Camelias",
+     "hacia": "Rúa de Venezuela",
+     "desde_calle": "Praza de América",
+     "itinerario": [
+      "Rúa da Coruña",
+      "Praza de Eugenio Fadrique",
+      "Rúa Conde de Torrecedeira"
+     ],
+     "paradas_provisionales": []
+    },
+    {
+     "lineas": [],
+     "lineas_excluidas": [],
+     "calle_cortada": "Avenida das Camelias",
+     "hacia": "Praza de América",
+     "desde_calle": "Avenida das Camelias",
+     "itinerario": [
+      "Avenida da Hispanidade",
+      "Avenida da Gran Vía",
+      "Praza de América"
+     ],
+     "paradas_provisionales": []
+    }
+   ],
+   "recortes": [],
+   "paradas_anuladas": [],
+   "ocasional": "Hacia Venezuela quedan anuladas todas las paradas de Avenida das Camelias (excepto Camelias nº 135), Álvaro Cunqueiro, López Mora, Pi i Margall, Cachamuíña y Venezuela. Hacia Praza de América, todas las de Camelias (excepto Praza do Rei), Pi i Margall y López Mora."
+  }
  }
 }
