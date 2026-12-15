@@ -447,5 +447,25 @@
    "ocasional": null
   },
   "desactualizada": true
+ },
+ "4086": {
+  "huella": "1b010982810f9e74340f11b7dd69321e",
+  "fecha": "2026-12-15T17:00:48.720Z",
+  "modelo": "claude-code (tarea local)",
+  "pdf": "https://axenda-files.vigo.org/media/4086/160VACACIONSNADALUNIVERSIDADE_GAL__es.pdf",
+  "datos": {
+   "afecta_recorrido": false,
+   "resumen": "Vacaciones de Navidad: del 19 de diciembre al 8 de enero (ambos incluidos) solo dan servicio a la Universidad la línea A y la L15C, con sus horarios habituales (las lanzaderas U1 y U2 no circulan). No cambia ningún recorrido.",
+   "vigencia": {
+    "desde": "2026-12-19",
+    "hasta": "2027-01-08",
+    "hora_inicio": null,
+    "hora_fin": null
+   },
+   "tramos": [],
+   "recortes": [],
+   "paradas_anuladas": [],
+   "ocasional": null
+  }
  }
 }
