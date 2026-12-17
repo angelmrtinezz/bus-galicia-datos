@@ -1,28 +1,6 @@
 {
- "comprobado": "2026-12-17T09:54:54.615Z",
+ "comprobado": "2026-12-17T12:25:30.011Z",
  "desvios": [
-  {
-   "a": 4090,
-   "t": "SERVICIO PSA-STELLANTIS VIGO - VACACIONES NAVIDEÑAS",
-   "desde": "2026-12-16",
-   "hasta": "2027-01-03",
-   "l": [
-    "PSA",
-    "4",
-    "4C",
-    "PSA",
-    "1"
-   ],
-   "dib": [],
-   "sin": [
-    "PSA",
-    "4",
-    "4C",
-    "PSA",
-    "1"
-   ],
-   "par": []
-  },
   {
    "a": 4047,
    "t": "CORTE TRÁFICO ZONA BAGUNDA",
@@ -165,7 +143,6 @@
   }
  ],
  "informe": [
-  "Aviso 4090 «SERVICIO PSA-STELLANTIS VIGO - VACACIONES NAVIDEÑAS»: sin leer (solo se marcan sus líneas).",
   "Aviso 4047 «CORTE TRÁFICO ZONA BAGUNDA»: ha cambiado y está sin volver a leer (solo se marcan sus líneas).",
   "Aviso 4043 «SERVICIO ESPECIAL BUS NADAL 2026-2027»: ha cambiado y está sin volver a leer (solo se marcan sus líneas).",
   "Aviso 4039 «REAPERTURA PARCIAL AL TRÁFICO EN PABLO IGLESIAS»: ha cambiado y está sin volver a leer (solo se marcan sus líneas).",
