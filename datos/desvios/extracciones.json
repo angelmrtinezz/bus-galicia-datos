@@ -467,5 +467,25 @@
    "paradas_anuladas": [],
    "ocasional": null
   }
+ },
+ "4090": {
+  "huella": "d38ada7a0b1b910ae6a711497836df75",
+  "fecha": "2026-12-17T12:24:37.647Z",
+  "modelo": "claude-code (tarea local)",
+  "pdf": "https://axenda-files.vigo.org/media/4090/161VACACIONSNADALPSA-STELLANTISVIGO_GAL__es.pdf",
+  "datos": {
+   "afecta_recorrido": false,
+   "resumen": "Por la inactividad de la factoría Stellantis-Vigo, las líneas PSA-1 y PSA-4 no prestan servicio del 23 de diciembre al 3 de enero, ambos incluidos. Sigue vigente en laborables la salida de la L4C desde Jenaro de la Fuente a las 07:00.",
+   "vigencia": {
+    "desde": "2026-12-23",
+    "hasta": "2027-01-03",
+    "hora_inicio": null,
+    "hora_fin": null
+   },
+   "tramos": [],
+   "recortes": [],
+   "paradas_anuladas": [],
+   "ocasional": null
+  }
  }
 }
