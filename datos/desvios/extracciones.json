@@ -468,6 +468,26 @@
    "ocasional": null
   }
  },
+ "4089": {
+  "huella": "6667bf02dcd1bd1d6b817e3878177119",
+  "fecha": "2026-12-18T15:11:45.305Z",
+  "modelo": "claude-code (tarea local)",
+  "pdf": "https://axenda-files.vigo.org/media/4089/167AMPLIACIONSERVIZOLINAC1NADAL_GAL__es.pdf",
+  "datos": {
+   "afecta_recorrido": false,
+   "resumen": "Ampliación horaria de la línea C1 en Navidad; solo horarios, sin cambios de recorrido.",
+   "vigencia": {
+    "desde": "2026-12-17",
+    "hasta": "2027-01-09",
+    "hora_inicio": null,
+    "hora_fin": null
+   },
+   "tramos": [],
+   "recortes": [],
+   "paradas_anuladas": [],
+   "ocasional": null
+  }
+ },
  "4090": {
   "huella": "d38ada7a0b1b910ae6a711497836df75",
   "fecha": "2026-12-17T12:24:37.647Z",
@@ -479,6 +499,26 @@
    "vigencia": {
     "desde": "2026-12-23",
     "hasta": "2027-01-03",
+    "hora_inicio": null,
+    "hora_fin": null
+   },
+   "tramos": [],
+   "recortes": [],
+   "paradas_anuladas": [],
+   "ocasional": null
+  }
+ },
+ "4092": {
+  "huella": "c98077922260faaeecf0348c5d91d188",
+  "fecha": "2026-12-18T15:11:41.585Z",
+  "modelo": "claude-code (tarea local)",
+  "pdf": "https://axenda-files.vigo.org/media/4092/163SERVIZOESPECIALNOCTURNONOITEBOA2026_GAL__es.pdf",
+  "datos": {
+   "afecta_recorrido": false,
+   "resumen": "Servicio especial nocturno de Nochebuena con las líneas C1, N1 y N4; solo horarios, sin cambios de recorrido.",
+   "vigencia": {
+    "desde": "2026-12-24",
+    "hasta": "2026-12-25",
     "hora_inicio": null,
     "hora_fin": null
    },
