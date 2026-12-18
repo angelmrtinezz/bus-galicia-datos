@@ -1,6 +1,38 @@
 {
- "comprobado": "2026-12-17T12:25:30.011Z",
+ "comprobado": "2026-12-18T12:50:11.933Z",
  "desvios": [
+  {
+   "a": 4092,
+   "t": "SERVICIO ESPECIAL NOCTURNO NOCHEBUENA 2026",
+   "desde": "2026-12-17",
+   "hasta": "2026-12-25",
+   "l": [
+    "C1",
+    "N1",
+    "N4"
+   ],
+   "dib": [],
+   "sin": [
+    "C1",
+    "N1",
+    "N4"
+   ],
+   "par": []
+  },
+  {
+   "a": 4089,
+   "t": "C1 - AMPLIACIÓN HORARIA NAVIDAD",
+   "desde": "2026-12-17",
+   "hasta": "2027-01-09",
+   "l": [
+    "C1"
+   ],
+   "dib": [],
+   "sin": [
+    "C1"
+   ],
+   "par": []
+  },
   {
    "a": 4047,
    "t": "CORTE TRÁFICO ZONA BAGUNDA",
@@ -143,6 +175,8 @@
   }
  ],
  "informe": [
+  "Aviso 4092 «SERVICIO ESPECIAL NOCTURNO NOCHEBUENA 2026»: sin leer (solo se marcan sus líneas).",
+  "Aviso 4089 «C1 - AMPLIACIÓN HORARIA NAVIDAD»: sin leer (solo se marcan sus líneas).",
   "Aviso 4047 «CORTE TRÁFICO ZONA BAGUNDA»: ha cambiado y está sin volver a leer (solo se marcan sus líneas).",
   "Aviso 4043 «SERVICIO ESPECIAL BUS NADAL 2026-2027»: ha cambiado y está sin volver a leer (solo se marcan sus líneas).",
   "Aviso 4039 «REAPERTURA PARCIAL AL TRÁFICO EN PABLO IGLESIAS»: ha cambiado y está sin volver a leer (solo se marcan sus líneas).",
