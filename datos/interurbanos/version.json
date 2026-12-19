@@ -1,19 +1,19 @@
 {
   "formato": 1,
-  "generado": "2026-12-14T17:56:38.914Z",
-  "hashGtfs": "3c324ab72dcd5abba709cf2304aef71343c966fe435a967d6870e092cdc97cff",
+  "generado": "2026-12-19T08:28:11.583Z",
+  "hashGtfs": "f67b35ce3a2ca4eef6023a62b9187743c9873c245b75f5fa615b2a4e998b61c7",
   "desvios": 0,
-  "desde": "20261213",
-  "hasta": "20270112",
-  "reservaDesde": "20270106",
+  "desde": "20261218",
+  "hasta": "20270119",
+  "reservaDesde": "20270113",
   "archivos": {
     "horarios": {
       "nombre": "horarios.json",
-      "bytes": 922264
+      "bytes": 933932
     },
     "formas": {
       "nombre": "formas.json",
-      "bytes": 574043
+      "bytes": 573152
     },
     "lineas": {
       "nombre": "lineas.json",
