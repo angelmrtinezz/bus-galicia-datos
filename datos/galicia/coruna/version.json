@@ -1,0 +1,24 @@
+{
+  "formato": 1,
+  "zona": "coruna",
+  "generado": "2026-12-20T00:52:57.192Z",
+  "hashGtfs": "f67b35ce3a2ca4eef6023a62b9187743c9873c245b75f5fa615b2a4e998b61c7",
+  "desde": "20261219",
+  "hasta": "20270119",
+  "reservaDesde": "20270113",
+  "archivos": {
+    "horarios": {
+      "nombre": "horarios.json",
+      "bytes": 2093676
+    },
+    "formas": {
+      "nombre": "formas.json",
+      "bytes": 1299225
+    },
+    "lineas": {
+      "nombre": "lineas.json",
+      "bytes": 50129
+    }
+  },
+  "fuente": "Autobuses Xunta de Galicia (Transporte Público de Galicia) · Punto de Acceso Nacional (NAP)"
+}

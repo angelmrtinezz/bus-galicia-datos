@@ -1,0 +1,24 @@
+{
+  "formato": 1,
+  "zona": "pontevedra",
+  "generado": "2026-12-20T00:50:56.138Z",
+  "hashGtfs": "f67b35ce3a2ca4eef6023a62b9187743c9873c245b75f5fa615b2a4e998b61c7",
+  "desde": "20261219",
+  "hasta": "20270119",
+  "reservaDesde": "20270113",
+  "archivos": {
+    "horarios": {
+      "nombre": "horarios.json",
+      "bytes": 1934232
+    },
+    "formas": {
+      "nombre": "formas.json",
+      "bytes": 1255371
+    },
+    "lineas": {
+      "nombre": "lineas.json",
+      "bytes": 54051
+    }
+  },
+  "fuente": "Autobuses Xunta de Galicia (Transporte Público de Galicia) · Punto de Acceso Nacional (NAP)"
+}
