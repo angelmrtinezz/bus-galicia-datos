@@ -41,8 +41,8 @@ mkdirSync(salida, { recursive: true });
 const AREA = new Map([
   ['36003', 'Baiona'], ['36008', 'Cangas'], ['36019', 'Fornelos de Montes'], ['36021', 'Gondomar'],
   ['36029', 'Moaña'], ['36033', 'Mos'], ['36035', 'Nigrán'], ['36037', 'Pazos de Borbén'],
-  ['36039', 'O Porriño'], ['36045', 'Redondela'], ['36048', 'Salceda de Caselas'],
-  ['36049', 'Salvaterra de Miño'], ['36053', 'Soutomaior'], ['36057', 'Vigo'],
+  ['36039', 'O Porriño'], ['36045', 'Redondela'], ['36049', 'Salceda de Caselas'],
+  ['36050', 'Salvaterra de Miño'], ['36053', 'Soutomaior'], ['36057', 'Vigo'],
 ]);
 const VIGO = '36057';
 // Las líneas «E36…» son transporte escolar (a colegios e institutos, solo días lectivos): fuera por ahora.

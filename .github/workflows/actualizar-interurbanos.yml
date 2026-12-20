@@ -19,6 +19,11 @@ on:
   schedule:
     - cron: '37 2 * * *'
   workflow_dispatch:
+    inputs:
+      forzar:
+        description: 'Publicar aunque el GTFS no haya cambiado (p. ej. tras arreglar el script)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -63,7 +68,10 @@ jobs:
           GENERADO=$(jq -r '.generado // ""' datos/interurbanos/version.json 2>/dev/null || echo "")
           EDAD=999
           if [ -n "$GENERADO" ]; then EDAD=$(( ( $(date +%s) - $(date -d "$GENERADO" +%s) ) / 86400 )); fi
-          if [ "$ANTES" = "$HASH" ] && [ "$EDAD" -lt 7 ]; then
+          if [ "${{ inputs.forzar }}" = "true" ]; then
+            echo "Publicación forzada a mano."
+            echo "publicar=si" >> "$GITHUB_OUTPUT"
+          elif [ "$ANTES" = "$HASH" ] && [ "$EDAD" -lt 7 ]; then
             echo "GTFS igual y publicado hace $EDAD días: nada que hacer."
             echo "publicar=no" >> "$GITHUB_OUTPUT"
           else
