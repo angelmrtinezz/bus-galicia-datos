@@ -1,23 +1,23 @@
 {
   "formato": 1,
-  "generado": "2026-12-19T08:28:11.583Z",
+  "generado": "2026-12-20T01:14:06.328Z",
   "hashGtfs": "f67b35ce3a2ca4eef6023a62b9187743c9873c245b75f5fa615b2a4e998b61c7",
   "desvios": 0,
-  "desde": "20261218",
+  "desde": "20261219",
   "hasta": "20270119",
   "reservaDesde": "20270113",
   "archivos": {
     "horarios": {
       "nombre": "horarios.json",
-      "bytes": 933932
+      "bytes": 925908
     },
     "formas": {
       "nombre": "formas.json",
-      "bytes": 573152
+      "bytes": 637016
     },
     "lineas": {
       "nombre": "lineas.json",
-      "bytes": 30410
+      "bytes": 32056
     }
   },
   "fuente": "Autobuses Xunta de Galicia (Transporte Público de Galicia) · Punto de Acceso Nacional (NAP)"
