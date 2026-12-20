@@ -1,0 +1,94 @@
+# Robot de los horarios INTERURBANOS DE TODA GALICIA (buses de la Xunta, por zonas) para Paradiña.
+# Va APARTE de todo lo demás: no toca datos/interurbanos/ (área de Vigo, lo que usa la app publicada)
+# ni los robots de Vigo y Coruña. Solo escribe en datos/galicia/.
+#
+# Una vez al día:
+#  1. descarga el GTFS «Autobuses Xunta de Galicia» del NAP (secreto NAP_API_KEY, el mismo que interurbanos);
+#  2. genera cada zona (scripts/galicia/datos-galicia.mjs, zonas en scripts/galicia/zonas.json);
+#  3. revisa los trazados de cada zona (control de interurbanos con límites por zona);
+#  4. si todo es válido y ha cambiado (o hace 7 días que no se publica), lo publica en datos/galicia/.
+# Si algo falla en cualquier zona, no publica nada y la app sigue con los horarios que tiene.
+
+name: Actualizar horarios Galicia
+
+on:
+  schedule:
+    - cron: '7 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-horarios
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      NAP_FICHERO: ${{ vars.NAP_FICHERO_XUNTA || '1584' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Descargar GTFS de la Xunta (NAP)
+        env:
+          NAP_API_KEY: ${{ secrets.NAP_API_KEY }}
+        run: |
+          if [ -z "$NAP_API_KEY" ]; then
+            echo "::error::Falta el secreto NAP_API_KEY (clave de la cuenta del NAP)."
+            exit 1
+          fi
+          curl -fsSL --retry 4 --retry-delay 30 -H "ApiKey: $NAP_API_KEY" \
+            -o gtfs-xunta.zip "https://nap.transportes.gob.es/api/Fichero/download/$NAP_FICHERO"
+          ls -l gtfs-xunta.zip
+          echo "HASH=$(sha256sum gtfs-xunta.zip | cut -d' ' -f1)" >> "$GITHUB_ENV"
+
+      - name: ¿Hace falta publicar?
+        id: decidir
+        run: |
+          ANTES=$(jq -r '.hashGtfs // ""' datos/galicia/zonas.json 2>/dev/null || echo "")
+          GENERADO=$(jq -r '.generado // ""' datos/galicia/zonas.json 2>/dev/null || echo "")
+          EDAD=999
+          if [ -n "$GENERADO" ]; then EDAD=$(( ( $(date +%s) - $(date -d "$GENERADO" +%s) ) / 86400 )); fi
+          if [ "$ANTES" = "$HASH" ] && [ "$EDAD" -lt 7 ]; then
+            echo "GTFS igual y publicado hace $EDAD días: nada que hacer."
+            echo "publicar=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "publicar=si" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Generar zonas
+        if: steps.decidir.outputs.publicar == 'si'
+        env:
+          COMPILADOR: scripts/compilar-gtfs.mjs
+        run: |
+          rm -rf gtfs-xunta && unzip -o -q gtfs-xunta.zip -d gtfs-xunta
+          # Se genera en una carpeta aparte y solo se copia a datos/galicia/ si TODO está bien.
+          rm -rf nuevo && mkdir nuevo
+          node --max-old-space-size=6144 scripts/galicia/datos-galicia.mjs gtfs-xunta nuevo
+          for z in $(jq -r '.zonas[].id' scripts/galicia/zonas.json); do
+            echo "== Trazados de $z"
+            node scripts/galicia/revisar-trazados.mjs "nuevo/$z"
+          done
+          node scripts/galicia/escribir-version.mjs nuevo "$HASH"
+          rm -rf datos/galicia && mv nuevo datos/galicia
+
+      - name: Publicar
+        if: steps.decidir.outputs.publicar == 'si'
+        run: |
+          git config user.name "bus-galicia-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos/galicia/
+          if git diff --cached --quiet; then
+            echo "Sin cambios que publicar."
+          else
+            git commit -m "Galicia: horarios por zonas ($(jq -r '[.zonas[].hasta] | min' datos/galicia/zonas.json))"
+            git pull --rebase
+            git push
+          fi
