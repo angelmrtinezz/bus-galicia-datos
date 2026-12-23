@@ -1,0 +1,63 @@
+# Robot de los horarios de SANTIAGO (STELA). En marcha desde el 23-12-2026; la app de las tiendas aún no lo usa.
+# Ver docs/santiago.md de la rama «santiago» de la app.
+# Va aparte del de Vigo y comparte «concurrency» con él: nunca corren a la vez.
+#
+# Si algo falla, no publica nada y la app sigue con los horarios que tiene.
+name: Actualizar horarios Santiago
+
+on:
+  schedule:
+    # El GTFS de origen se renueva hacia las 17:15 UTC.
+    - cron: '47 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-horarios
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Descargar GTFS
+        run: |
+          curl -fsSL --retry 4 --retry-delay 20 -o gtfs-santiago.zip https://buses-compostela.github.io/gtfs.zip
+          echo "HASH=$(sha256sum gtfs-santiago.zip | cut -d' ' -f1)" >> "$GITHUB_ENV"
+
+      - name: ¿Ha cambiado?
+        id: decidir
+        run: |
+          ANTES=$(jq -r '.hashGtfs // ""' datos/santiago/version.json 2>/dev/null || echo "")
+          if [ "$ANTES" = "$HASH" ]; then echo "publicar=no" >> "$GITHUB_OUTPUT"; else echo "publicar=si" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Compilar
+        if: steps.decidir.outputs.publicar == 'si'
+        env:
+          COMPILADOR: scripts/compilar-gtfs.mjs
+        run: |
+          rm -rf gtfs-santiago && unzip -o -q gtfs-santiago.zip -d gtfs-santiago
+          node scripts/santiago/datos-santiago.mjs gtfs-santiago datos/santiago
+          node scripts/santiago/escribir-version.mjs "$HASH"
+
+      - name: Publicar
+        if: steps.decidir.outputs.publicar == 'si'
+        run: |
+          git config user.name "bus-galicia-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos/santiago/
+          if git diff --cached --quiet; then
+            echo "Sin cambios que publicar."
+          else
+            git commit -m "Santiago: horarios $(jq -r '.desde + " → " + .hasta' datos/santiago/version.json)"
+            git pull --rebase
+            git push
+          fi

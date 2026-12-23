@@ -1,0 +1,35 @@
+# SOLO el 25-12-2026: guarda qué buses circulan en Santiago en festivo (el GTFS pone horario laborable
+# y el pliego dice «domingos y festivos»). No publica ni cambia nada. Se puede borrar después.
+name: Santiago festivo (toma de datos)
+
+on:
+  schedule:
+    - cron: '20 7-21 25 12 *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tomar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Guardar tres muestras
+        run: |
+          mkdir muestras
+          for i in 1 2 3; do
+            T=$(date -u +%H%M%S)
+            for F in vehicle-positions vehicle-positions-raw trip-updates; do
+              curl -fsS --retry 2 -A "Paradina/1.0 (+https://paradina.app)" -o "muestras/$T-$F.pb" "https://manueldeprada.com/stela-gtfs-rt/$F.pb" || true
+            done
+            curl -fsS "https://manueldeprada.com/stela-gtfs-rt/health" | tee "muestras/$T-health.json" || true
+            echo
+            [ "$i" = 3 ] || sleep 90
+          done
+          ls -l muestras
+      - uses: actions/upload-artifact@v4
+        with:
+          name: festivo-${{ github.run_id }}
+          path: muestras
+          retention-days: 30
