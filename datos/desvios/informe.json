@@ -1,5 +1,5 @@
 {
- "comprobado": "2026-12-23T13:56:17.600Z",
+ "comprobado": "2026-12-23T16:02:02.731Z",
  "desvios": [
   {
    "a": 4094,
@@ -14,32 +14,23 @@
   {
    "a": 4047,
    "t": "CORTE TRÁFICO ZONA BAGUNDA",
-   "desde": "2026-11-24",
+   "desde": "2026-11-30",
    "hasta": "2027-12-31",
    "l": [
     "25",
     "6"
    ],
-   "dib": [],
-   "sin": [
-    "25",
+   "dib": [
     "6"
    ],
-   "par": []
-  },
-  {
-   "a": 4043,
-   "t": "SERVICIO ESPECIAL BUS NADAL 2026-2027",
-   "desde": "2026-11-20",
-   "hasta": "2027-01-10",
-   "l": [
-    "TUR"
-   ],
-   "dib": [],
    "sin": [
-    "TUR"
+    "25"
    ],
-   "par": []
+   "par": [
+    14376,
+    3070,
+    140
+   ]
   },
   {
    "a": 4039,
@@ -58,7 +49,7 @@
   {
    "a": 4033,
    "t": "DESVÍOS NADAL 2026 / 2027",
-   "desde": "2026-11-11",
+   "desde": "2026-11-14",
    "hasta": "2027-01-10",
    "l": [
     "15C",
@@ -84,37 +75,26 @@
     "4C",
     "4A"
    ],
-   "dib": [],
-   "sin": [
-    "15C",
-    "24",
-    "16",
-    "H1",
-    "N1",
-    "C3i",
-    "15B",
-    "17",
-    "N4",
-    "12B",
-    "28",
-    "9B",
-    "C3d",
-    "C1",
-    "5A",
-    "10",
-    "A",
-    "7",
-    "11",
-    "5B",
-    "4C",
-    "4A"
+   "dib": [
+    "A"
    ],
-   "par": []
+   "sin": [
+    "17",
+    "5B"
+   ],
+   "par": [
+    14121,
+    20198,
+    6620,
+    20193,
+    3230,
+    5530
+   ]
   },
   {
    "a": 3776,
    "t": "ACTUALIZACIÓN CORTE TRÁFICO CESÁREO VÁZQUEZ",
-   "desde": "2026-07-22",
+   "desde": "2026-07-27",
    "hasta": "2027-07-31",
    "l": [
     "12A",
@@ -122,15 +102,15 @@
    ],
    "dib": [],
    "sin": [
-    "12A",
-    "11"
+    "11",
+    "12A"
    ],
    "par": []
   },
   {
    "a": 3737,
    "t": "PARADA DE LA AVD. GARCÍA BARBÓN, 43 - ANULADA",
-   "desde": "2026-06-26",
+   "desde": "2026-06-29",
    "hasta": "2027-05-16",
    "l": [
     "17",
@@ -140,26 +120,46 @@
     "C3i",
     "5B"
    ],
-   "dib": [],
-   "sin": [
-    "17",
-    "N1",
+   "dib": [
+    "C3i",
+    "5B",
     "10",
     "16",
-    "C3i",
-    "5B"
+    "17"
    ],
-   "par": []
+   "sin": [
+    "N1"
+   ],
+   "par": [
+    14245
+   ]
   }
  ],
  "informe": [
   "Aviso 4094 «CORTE TRÁFICO PAPANOELADA MOTERA 2026»: cambiadas —; sin poder comprobar —; paradas anuladas —.",
-  "Aviso 4047 «CORTE TRÁFICO ZONA BAGUNDA»: ha cambiado y está sin volver a leer (solo se marcan sus líneas).",
-  "Aviso 4043 «SERVICIO ESPECIAL BUS NADAL 2026-2027»: ha cambiado y está sin volver a leer (solo se marcan sus líneas).",
-  "Aviso 4039 «REAPERTURA PARCIAL AL TRÁFICO EN PABLO IGLESIAS»: ha cambiado y está sin volver a leer (solo se marcan sus líneas).",
-  "Aviso 4033 «DESVÍOS NADAL 2026 / 2027»: ha cambiado y está sin volver a leer (solo se marcan sus líneas).",
-  "Aviso 3827 «SERVICIO LANZADERAS FÚTBOL»: ha cambiado y está sin volver a leer (solo se marcan sus líneas).",
-  "Aviso 3776 «ACTUALIZACIÓN CORTE TRÁFICO CESÁREO VÁZQUEZ»: ha cambiado y está sin volver a leer (solo se marcan sus líneas).",
-  "Aviso 3737 «PARADA DE LA AVD. GARCÍA BARBÓN, 43 - ANULADA»: ha cambiado y está sin volver a leer (solo se marcan sus líneas)."
+  "Aviso 4047, línea 25 → CABRAL - CAEIRO: sin dibujar (pasa por «Rúa da Pateira», cortada, y el aviso no dice por dónde va viniendo de su calle).",
+  "Aviso 4047, línea 25 → CABRAL - CAEIRO: sin dibujar (pasa por «Rúa da Pateira», cortada, y el aviso no dice por dónde va viniendo de su calle).",
+  "Aviso 4047 «CORTE TRÁFICO ZONA BAGUNDA»: cambiadas 6; sin poder comprobar 25; paradas anuladas 14376, 3070, 140.",
+  "Aviso 4039: no encuentro la parada anulada «Rúa de Pablo Iglesias Río».",
+  "Aviso 4039: no encuentro la parada anulada «Rúa de Pablo Iglesias Colexio».",
+  "Aviso 4039, línea 16 → HISPANIDAD - COIA: sin dibujar (pasa por «Rúa de Pablo Iglesias», cortada, y el aviso no dice por dónde va viniendo de su calle).",
+  "Aviso 4039 «REAPERTURA PARCIAL AL TRÁFICO EN PABLO IGLESIAS»: cambiadas —; sin poder comprobar 16; paradas anuladas —.",
+  "Aviso 4033, línea 17: deshecho por el tiempo real (el tiempo real da buses de la 17 en la parada anulada 3230).",
+  "Aviso 4033, línea 5B: deshecho por el tiempo real (el tiempo real da buses de la 5B en la parada anulada 5530).",
+  "Aviso 4033 «DESVÍOS NADAL 2026 / 2027»: cambiadas A; sin poder comprobar 17, 5B; paradas anuladas 14121, 20198, 6620, 20193, 3230, 5530.",
+  "Aviso 3776: no encuentro la parada anulada «Estrada de Camposancos 498».",
+  "Aviso 3776: no encuentro la parada anulada «Estrada de Camposancos Cruce Camiño da Estea».",
+  "Aviso 3776, línea 11 → SAN MIGUEL por FLORIDA: sin dibujar (la parada final no está en el recorrido).",
+  "Aviso 3776, línea 12A → HOSPITAL MEIXOEIRO: sin dibujar (no sé dónde vuelve al recorrido normal tras «Baixada Praia»).",
+  "Aviso 3776, línea 11 → SAN MIGUEL por FLORIDA: sin dibujar (la parada final no está en el recorrido).",
+  "Aviso 3776, línea 12A → HOSPITAL MEIXOEIRO: sin dibujar (no sé dónde vuelve al recorrido normal tras «Baixada Praia»).",
+  "Aviso 3776, línea 11 → CABRAL por VIA TRANVIA: sin dibujar (la parada de inicio no está en el recorrido).",
+  "Aviso 3776, línea 11 → SAN MIGUEL por FLORIDA: sin dibujar (la parada final no está en el recorrido).",
+  "Aviso 3776, línea 11 → CABRAL por VIA TRANVIA: sin dibujar (la parada de inicio no está en el recorrido).",
+  "Aviso 3776, línea 11 → CABRAL por STA MARINA: sin dibujar (la parada de inicio no está en el recorrido).",
+  "Aviso 3776, línea 11 → SAN MIGUEL por FLORIDA: sin dibujar (la parada final no está en el recorrido).",
+  "Aviso 3776 «ACTUALIZACIÓN CORTE TRÁFICO CESÁREO VÁZQUEZ»: cambiadas —; sin poder comprobar 11, 12A; paradas anuladas —.",
+  "Aviso 3737, línea N1: deshecho por el tiempo real (el tiempo real da buses de la N1 en la parada anulada 14245).",
+  "Aviso 3737 «PARADA DE LA AVD. GARCÍA BARBÓN, 43 - ANULADA»: cambiadas C3i, 5B, 10, 16, 17; sin poder comprobar N1; paradas anuladas 14245."
  ]
 }
