@@ -506,7 +506,8 @@
    "recortes": [],
    "paradas_anuladas": [],
    "ocasional": null
-  }
+  },
+  "desactualizada": true
  },
  "4091": {
   "huella": "24014ad6396eeab72444ebc938bd5c57",
@@ -526,7 +527,8 @@
    "recortes": [],
    "paradas_anuladas": [],
    "ocasional": null
-  }
+  },
+  "desactualizada": true
  },
  "4092": {
   "huella": "9dcca1fbc95a735d7c98467fe5054451",
@@ -546,7 +548,8 @@
    "recortes": [],
    "paradas_anuladas": [],
    "ocasional": null
-  }
+  },
+  "desactualizada": true
  },
  "4093": {
   "huella": "f559cd457f74c9820311090e49ddaf40",
