@@ -489,16 +489,16 @@
   }
  },
  "4090": {
-  "huella": "d38ada7a0b1b910ae6a711497836df75",
-  "fecha": "2026-12-17T12:24:37.647Z",
+  "huella": "c250c84a3dae309d8a4a30b668f15297",
+  "fecha": "2026-12-23T13:55:05.711Z",
   "modelo": "claude-code (tarea local)",
   "pdf": "https://axenda-files.vigo.org/media/4090/161VACACIONSNADALPSA-STELLANTISVIGO_GAL__es.pdf",
   "datos": {
    "afecta_recorrido": false,
-   "resumen": "Por la inactividad de la factoría Stellantis-Vigo, las líneas PSA-1 y PSA-4 no prestan servicio del 23 de diciembre al 3 de enero, ambos incluidos. Sigue vigente en laborables la salida de la L4C desde Jenaro de la Fuente a las 07:00.",
+   "resumen": "Por la inactividad de la factoría Stellantis-Vigo, las líneas PSA-1 y PSA-4 no prestan servicio del 23 de diciembre al 10 de enero, ambos incluidos. Sigue vigente en laborables la salida de la L4C desde Jenaro de la Fuente a las 07:00.",
    "vigencia": {
     "desde": "2026-12-23",
-    "hasta": "2027-01-03",
+    "hasta": "2027-01-10",
     "hora_inicio": null,
     "hora_fin": null
    },
@@ -506,17 +506,16 @@
    "recortes": [],
    "paradas_anuladas": [],
    "ocasional": null
-  },
-  "desactualizada": true
+  }
  },
  "4091": {
-  "huella": "24014ad6396eeab72444ebc938bd5c57",
-  "fecha": "2026-12-22T13:16:56.014Z",
+  "huella": "53e8576222ca70937e088693c029be00",
+  "fecha": "2026-12-23T13:55:07.000Z",
   "modelo": "claude-code (tarea local)",
   "pdf": "https://axenda-files.vigo.org/media/4091/162RETIRADAS24-12_31-12v1_GAL__es.pdf",
   "datos": {
    "afecta_recorrido": false,
-   "resumen": "Horarios de los últimos servicios diurnos de cada línea el 24 y el 31 de diciembre de 2026.",
+   "resumen": "Horarios de los últimos servicios diurnos de cada línea el 24 y el 31 de diciembre de 2026. El 25 de diciembre y el 1 de enero el servicio diurno empieza a las 10:00.",
    "vigencia": {
     "desde": "2026-12-24",
     "hasta": "2026-12-31",
@@ -527,17 +526,16 @@
    "recortes": [],
    "paradas_anuladas": [],
    "ocasional": null
-  },
-  "desactualizada": true
+  }
  },
  "4092": {
-  "huella": "9dcca1fbc95a735d7c98467fe5054451",
-  "fecha": "2026-12-22T13:16:57.852Z",
+  "huella": "f32e01855caa3448d4d29e1bb1cbf596",
+  "fecha": "2026-12-23T13:55:08.532Z",
   "modelo": "claude-code (tarea local)",
   "pdf": "https://axenda-files.vigo.org/media/4092/163SERVIZOESPECIALNOCTURNONOITEBOA2026v1_GAL__es.pdf",
   "datos": {
    "afecta_recorrido": false,
-   "resumen": "Servicio especial del Bus Nocturno la noche del 24 de diciembre con las líneas C1, N1 y N4, de 00:20 a 07:00.",
+   "resumen": "Servicio especial del Bus Nocturno la noche del 24 de diciembre con las líneas C1, N1 y N4: empieza a las 00:20 y termina a partir de las 06:20 (última llegada a las 06:45).",
    "vigencia": {
     "desde": "2026-12-24",
     "hasta": "2026-12-25",
@@ -548,8 +546,7 @@
    "recortes": [],
    "paradas_anuladas": [],
    "ocasional": null
-  },
-  "desactualizada": true
+  }
  },
  "4093": {
   "huella": "f559cd457f74c9820311090e49ddaf40",
