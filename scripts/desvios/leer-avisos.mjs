@@ -151,9 +151,13 @@ export async function extraerAvisos(avisos, { hoy = new Date().toISOString().sli
     const hu = huella(aviso, pdfs);
     // Si el PDF no se ha podido bajar ahora (fallo de red), la huella saldría distinta sin que el
     // aviso haya cambiado: se mantiene lo leído.
-    const pdfCaido = urls.length > 0 && pdfs.length === 0;
+    // Igual si la página de avisos no ha dado el enlace de un PDF que sí se leyó en su día.
+    const pdfCaido = pdfs.length === 0 && (urls.length > 0 || Boolean(guardadas[aviso.id]?.pdf));
     if (guardadas[aviso.id] && (guardadas[aviso.id].huella === hu || pdfCaido)) {
-      salida[aviso.id] = guardadas[aviso.id];
+      // Si la huella coincide, la lectura vale: fuera la marca de «desactualizada» de otra vez. (Se
+      // quedaba puesta para siempre: del 26-11 al 23-12-2026 hubo 7 avisos sin dibujar por eso.)
+      const { desactualizada, ...vale } = guardadas[aviso.id];
+      salida[aviso.id] = desactualizada && guardadas[aviso.id].huella !== hu ? guardadas[aviso.id] : vale;
       continue;
     }
     if (!cliente) {
