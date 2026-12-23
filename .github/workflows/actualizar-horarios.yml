@@ -59,6 +59,12 @@ jobs:
           mkdir -p compilado
           node scripts/compilar-gtfs.mjs gtfs compilado/horarios.json
 
+      # Sentidos que el GTFS del Concello se deja (5A hacia Travesía de Vigo, desde el 03-12-2026).
+      # Día a día manda el GTFS: cuando lo arreglen, este paso deja de actuar solo.
+      - name: Completar sentidos que faltan
+        continue-on-error: true
+        run: node scripts/sentidos/completar.mjs compilado gtfs
+
       - name: Leer avisos y aplicar desvíos
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -96,4 +102,22 @@ jobs:
             fi
           elif [ -n "$ABIERTA" ]; then
             gh issue close "$ABIERTA" --comment "Ya están todos leídos."
+          fi
+
+      # Si una línea se queda sin un sentido entero (y no hay respaldo), una incidencia abierta.
+      - name: Avisar de sentidos perdidos
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f compilado/sentidos-perdidos.txt ] || exit 0
+          TITULO="Líneas sin uno de sus sentidos en el GTFS"
+          ABIERTA=$(gh issue list --state open --search "in:title \"$TITULO\"" --json number --jq '.[0].number // empty')
+          if [ -s compilado/sentidos-perdidos.txt ]; then
+            CUERPO=$(printf 'El GTFS del Concello trae buses en un sentido y ninguno en el otro. El planificador no propondrá esas líneas en ese sentido:\n\n%s\n\nVer scripts/sentidos/completar.mjs.' "$(cat compilado/sentidos-perdidos.txt)")
+            if [ -z "$ABIERTA" ]; then gh issue create --title "$TITULO" --body "$CUERPO"
+            elif [ "$(gh issue view "$ABIERTA" --json body --jq .body)" != "$CUERPO" ]; then gh issue edit "$ABIERTA" --body "$CUERPO"; fi
+          elif [ -n "$ABIERTA" ]; then
+            gh issue close "$ABIERTA" --comment "Ya están los dos sentidos."
           fi
