@@ -144,7 +144,24 @@ const conServicio = Object.keys(fechas)
 const laborables = conServicio.filter((f) => [1, 2, 3, 4, 5].includes(diaUTC(f).getUTCDay()));
 const tamLaborable = laborables.map((f) => fechas[f].size).sort((a, b) => a - b)[Math.floor(laborables.length / 2)] ?? 0;
 const pareceFestivo = (f) => [1, 2, 3, 4, 5].includes(diaUTC(f).getUTCDay()) && fechas[f].size < tamLaborable * 0.8;
-const laborableTipo = laborables.filter((f) => !pareceFestivo(f)).at(-1);
+const laborableTipo = laborables.filter((f) => !pareceFestivo(f) && !['1224', '1231'].includes(f.slice(4))).at(-1);
+// Festivos fijos (y Viernes Santo de 2027): si el GTFS aún no los trae, se copian de otro festivo o de
+// un domingo, no de un laborable. El 1 de enero estuvo a punto de salir con 1.600 viajes de un viernes normal.
+const FESTIVOS = new Set(['0101', '0106', '0501', '0815', '1012', '1101', '1206', '1208', '1225']);
+const esFestivo = (f) => FESTIVOS.has(f.slice(4)) || f === '20270326';
+// Nochebuena y Nochevieja: acaban antes y llevan nocturnos propios; no valen de modelo para otro día.
+const esVispera = (f) => ['1224', '1231'].includes(f.slice(4));
+/** De qué día se copia `f`: `ref` (mismo día de otra semana) salvo festivos y vísperas. */
+function modeloDe(f, ref) {
+  if (esFestivo(f)) {
+    const buenos = conServicio.filter((x) => diaUTC(x).getUTCDay() === 0 || (esFestivo(x) && pareceFestivo(x)));
+    // El 1 de enero se parece más a Navidad (los dos empiezan tarde); los demás, a un domingo.
+    if (f.endsWith('0101')) return buenos.find((x) => x.endsWith('1225')) ?? buenos.at(-1) ?? ref;
+    return buenos.filter((x) => !x.endsWith('1225')).at(-1) ?? ref;
+  }
+  if (fechas[ref]?.size && laborableTipo && !esVispera(f) && (pareceFestivo(ref) || esVispera(ref) || esFestivo(ref)) && [1, 2, 3, 4, 5].includes(diaUTC(f).getUTCDay())) return laborableTipo;
+  return ref;
+}
 const diasReserva = [];
 if (conServicio.length) {
   const d = diaUTC(conServicio.at(-1));
@@ -158,7 +175,7 @@ if (conServicio.length) {
     const semanaAntes = new Date(d);
     semanaAntes.setUTCDate(semanaAntes.getUTCDate() - 7);
     let ref = claveDia(semanaAntes);
-    if (fechas[ref]?.size && pareceFestivo(ref) && laborableTipo) ref = laborableTipo;
+    ref = modeloDe(f, ref);
     if (!fechas[ref]?.size) continue;
     fechas[f] = new Set(fechas[ref]);
     diasReserva.push(f);
@@ -179,7 +196,7 @@ if (conServicio.length) {
     const semanaDespues = new Date(d);
     semanaDespues.setUTCDate(semanaDespues.getUTCDate() + 7);
     let ref = claveDia(semanaDespues);
-    if (fechas[ref]?.size && pareceFestivo(ref) && laborableTipo) ref = laborableTipo;
+    ref = modeloDe(f, ref);
     if (!fechas[ref]?.size) continue;
     fechas[f] = new Set(fechas[ref]);
     diasReservaAntes.push(f);

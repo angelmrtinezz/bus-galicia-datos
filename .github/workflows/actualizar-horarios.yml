@@ -59,6 +59,11 @@ jobs:
           mkdir -p compilado
           node scripts/compilar-gtfs.mjs gtfs compilado/horarios.json
 
+      # Nocturnos de Nochebuena y Nochevieja: el GTFS los pone una noche antes (ver el script).
+      - name: Corregir nocturnos especiales
+        continue-on-error: true
+        run: node scripts/especiales/nocturnos.mjs compilado
+
       # Sentidos que el GTFS del Concello se deja (5A hacia Travesía de Vigo, desde el 03-12-2026).
       # Día a día manda el GTFS: cuando lo arreglen, este paso deja de actuar solo.
       - name: Completar sentidos que faltan
