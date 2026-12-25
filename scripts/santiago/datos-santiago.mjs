@@ -86,13 +86,16 @@ if (sin) throw new Error(`${sin} viajes del GTFS sin su sitio en los horarios co
 
 // ---------- Números de parada y nombres de línea ----------
 for (const p of h.paradas) p[0] += BASE_PARADA;
+// La fuente escribe las líneas unas veces «L1» y otras «1» (lo cambió el 23-12-2026). En la app son
+// SIEMPRE «L1»: de ese nombre dependen los colores y el orden.
+const nombreLinea = (l) => (/^\d+$/.test(l) ? `L${l}` : l);
 // Rótulos escritos de dos formas («OS Tilos» / «Os Tilos»): si no, saldrían como dos sentidos distintos.
 const DESTINOS = {
   'OS Tilos': 'Os Tilos', 'Rocha vella': 'Rocha Vella', 'hospital Provincial': 'Hospital Provincial',
   'Hórreo ( Estación Intermodal )': 'Hórreo (Estación Intermodal)', 'C. Vilares': 'Camiño dos Vilares',
 };
 for (const p of h.patrones) {
-  p.l += MARCA_LINEA;
+  p.l = nombreLinea(p.l) + MARCA_LINEA;
   p.d = DESTINOS[p.d] ?? p.d;
 }
 // Los nombres de línea vienen cortados a 50 letras («… - Hórreo ( Estación»): se quita el trozo roto.
@@ -102,7 +105,7 @@ const NOMBRES = {
   L10: 'Sigüeiro - Calle Edison - Calle Senra - Puerto de Conxo',
 };
 h.nombresLineas = Object.fromEntries(
-  Object.entries(h.nombresLineas).map(([l, n]) => [l + MARCA_LINEA, NOMBRES[l] ?? n.replace(/\s*-\s*$/, '')]),
+  Object.entries(h.nombresLineas).map(([l, n]) => [nombreLinea(l) + MARCA_LINEA, NOMBRES[nombreLinea(l)] ?? n.replace(/\s*-\s*$/, '')]),
 );
 h.viajes = viajes;
 
@@ -119,7 +122,7 @@ const paradas = h.paradas
   .filter((p) => p.lineas.length)
   .sort((a, b) => a.id - b.id);
 writeFileSync(join(salida, 'paradas.json'), JSON.stringify(paradas));
-writeFileSync(join(salida, 'lineas.json'), JSON.stringify(Object.fromEntries(rutas.map((r) => [limpiar(r.route_short_name) + MARCA_LINEA, `#${r.route_color}`])), null, 1));
+writeFileSync(join(salida, 'lineas.json'), JSON.stringify(Object.fromEntries(rutas.map((r) => [nombreLinea(limpiar(r.route_short_name)) + MARCA_LINEA, `#${r.route_color}`])), null, 1));
 
 const fechas = Object.keys(h.fechas).sort();
 console.log(

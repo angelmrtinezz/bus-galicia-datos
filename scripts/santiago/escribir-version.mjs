@@ -16,6 +16,9 @@ const errores = [];
 if (Object.keys(horarios.viajes ?? {}).length < 1000) errores.push('faltan los viajes para el tiempo real');
 if (horarios.paradas.length < 300) errores.push(`muy pocas paradas (${horarios.paradas.length})`);
 if (horarios.patrones.length < 30) errores.push(`muy pocos recorridos (${horarios.patrones.length})`);
+// La app solo conoce los colores de estos nombres (L1…, C1…, 1A…). Si la fuente los cambia, no se publica.
+const raras = [...new Set(horarios.patrones.map((p) => p.l.replace('\u200B', '')))].filter((l) => !/^([LC]\d+|\d+A)$/.test(l));
+if (raras.length) errores.push(`líneas con un nombre desconocido: ${raras.join(', ')}`);
 if (!fechas.length) errores.push('no hay fechas de servicio');
 if (fechas.length && fechas[fechas.length - 1] < hoy) errores.push(`los horarios ya han caducado (hasta ${fechas.at(-1)})`);
 if (formas.generado !== horarios.generado) errores.push('horarios y trazados no son de la misma compilación');
