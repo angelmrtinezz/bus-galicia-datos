@@ -521,26 +521,6 @@
    "ocasional": null
   }
  },
- "4092": {
-  "huella": "f32e01855caa3448d4d29e1bb1cbf596",
-  "fecha": "2026-12-23T13:55:08.532Z",
-  "modelo": "claude-code (tarea local)",
-  "pdf": "https://axenda-files.vigo.org/media/4092/163SERVIZOESPECIALNOCTURNONOITEBOA2026v1_GAL__es.pdf",
-  "datos": {
-   "afecta_recorrido": false,
-   "resumen": "Servicio especial del Bus Nocturno la noche del 24 de diciembre con las líneas C1, N1 y N4: empieza a las 00:20 y termina a partir de las 06:20 (última llegada a las 06:45).",
-   "vigencia": {
-    "desde": "2026-12-24",
-    "hasta": "2026-12-25",
-    "hora_inicio": null,
-    "hora_fin": null
-   },
-   "tramos": [],
-   "recortes": [],
-   "paradas_anuladas": [],
-   "ocasional": null
-  }
- },
  "4093": {
   "huella": "f559cd457f74c9820311090e49ddaf40",
   "fecha": "2026-12-22T13:16:54.495Z",
