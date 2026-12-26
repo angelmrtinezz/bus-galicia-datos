@@ -1,22 +1,14 @@
 {
- "comprobado": "2026-12-26T10:04:48.613Z",
+ "comprobado": "2026-12-26T14:27:20.265Z",
  "desvios": [
   {
-   "a": 4096,
-   "t": "SERVICIO ESPECIAL NOCTURNO FIN DE AÑO 2026",
-   "desde": "2026-12-26",
-   "hasta": "2027-01-01",
-   "l": [
-    "N1",
-    "C1",
-    "N4"
-   ],
+   "a": 4095,
+   "t": "CORTE TRÁFICO SAN SILVESTRE 2026",
+   "desde": "2026-12-31",
+   "hasta": "2026-12-31",
+   "l": [],
    "dib": [],
-   "sin": [
-    "N1",
-    "C1",
-    "N4"
-   ],
+   "sin": [],
    "par": []
   },
   {
@@ -153,8 +145,7 @@
   }
  ],
  "informe": [
-  "Aviso 4095 «CORTE TRÁFICO SAN SILVESTRE 2026»: sin leer (solo se marcan sus líneas).",
-  "Aviso 4096 «SERVICIO ESPECIAL NOCTURNO FIN DE AÑO 2026»: sin leer (solo se marcan sus líneas).",
+  "Aviso 4095 «CORTE TRÁFICO SAN SILVESTRE 2026»: cambiadas —; sin poder comprobar —; paradas anuladas —.",
   "Aviso 4094 «CORTE TRÁFICO PAPANOELADA MOTERA 2026»: cambiadas —; sin poder comprobar —; paradas anuladas —.",
   "Aviso 4047, línea 25 → CABRAL - CAEIRO: sin dibujar (pasa por «Rúa da Pateira», cortada, y el aviso no dice por dónde va viniendo de su calle).",
   "Aviso 4047, línea 25 → CABRAL - CAEIRO: sin dibujar (pasa por «Rúa da Pateira», cortada, y el aviso no dice por dónde va viniendo de su calle).",
