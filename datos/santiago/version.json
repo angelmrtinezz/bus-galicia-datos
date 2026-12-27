@@ -1,19 +1,19 @@
 {
   "formato": 1,
-  "generado": "2026-12-26T22:28:30.527Z",
-  "hashGtfs": "1d51598540933707172f140ba7947ca93e20f28004f68e89e179a7ef3a4e37a4",
+  "generado": "2026-12-27T22:40:52.576Z",
+  "hashGtfs": "9607b3e61cde0f0ae791b2e0cc1fae7e2ecf9e7fe1113474684932733adfa1fb",
   "desvios": 0,
-  "desde": "20261225",
+  "desde": "20261226",
   "hasta": "20280107",
   "reservaDesde": "20280101",
   "archivos": {
     "horarios": {
       "nombre": "horarios.json",
-      "bytes": 491973
+      "bytes": 493030
     },
     "formas": {
       "nombre": "formas.json",
-      "bytes": 76566
+      "bytes": 73867
     }
   },
   "fuente": "Concello de Santiago de Compostela, STELA (CC BY-SA 4.0) · GTFS de buses-compostela.github.io, adaptado"
