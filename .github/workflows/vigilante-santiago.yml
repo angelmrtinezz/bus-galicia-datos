@@ -1,0 +1,83 @@
+# Vigilante del BUS URBANO DE SANTIAGO: comprueba el directo, que se ven los buses que tocan, que encaja
+# con los horarios publicados y que su robot funciona (scripts/vigilante/revisar-santiago.mjs).
+# Va APARTE de los vigilantes de Vigo e interurbanos.
+#
+# Si algo FALLA, abre la incidencia «Vigilante: Santiago va mal» (etiqueta «vigilante-santiago»), solo
+# vuelve a escribir si cambia lo que falla, y la cierra sola cuando todo va bien.
+# El arreglador de Santiago (tarea local de Claude Code en el PC) la recoge.
+name: Vigilante Santiago
+
+on:
+  schedule:
+    - cron: '11,41 * * * *'
+  # GitHub se salta muchas horas programadas: también revisa cada vez que termina otro robot.
+  workflow_run:
+    workflows: ['Actualizar horarios Santiago', 'Actualizar horarios', 'Vigilante', 'Vigilante interurbanos']
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      servidor:
+        description: 'SOLO PRUEBAS: otro servidor (uno falso abre la incidencia)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+concurrency:
+  group: vigilante-santiago
+  cancel-in-progress: false
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Revisar
+        id: revisar
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PRUEBA: ${{ inputs.servidor }}
+        run: |
+          if [ -n "$PRUEBA" ]; then export VIGILANTE_SANTIAGO_SERVIDOR="$PRUEBA" VIGILANTE_ESPERA_S=5; fi
+          node scripts/vigilante/revisar-santiago.mjs salida-vigilante
+
+      - name: Resumen
+        if: always()
+        run: cat salida-vigilante/informe.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Abrir, actualizar o cerrar la incidencia
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITULO="Vigilante: Santiago va mal"
+          ESTADO=$(jq -r '.estado' salida-vigilante/informe.json)
+          # Huella = qué comprobaciones fallan; solo se avisa de nuevo si cambia.
+          HUELLA=$(jq -r '[.comprobaciones[] | select(.ok == false and .nivel == "fallo") | .id] | join(",")' salida-vigilante/informe.json)
+          ABIERTA=$(gh issue list --state open --label vigilante-santiago --json number --jq '.[0].number // empty')
+          if [ "$ESTADO" = "fallo" ]; then
+            gh label create vigilante-santiago --color 1D76DB --description "Abierta por el vigilante de Santiago" --force >/dev/null
+            CUERPO=$(printf '%s\n\nEjecución: %s\n\nEl arreglador de Santiago lo investigará la próxima vez que esté encendido el PC.\n\n<!-- huella:%s -->' \
+              "$(cat salida-vigilante/informe.md)" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" "$HUELLA")
+            if [ -z "$ABIERTA" ]; then
+              gh issue create --title "$TITULO" --label vigilante-santiago --body "$CUERPO"
+            else
+              ANTES=$(gh issue view "$ABIERTA" --json body --jq '.body' | grep -o 'huella:[^ ]*' | sed 's/huella://')
+              gh issue edit "$ABIERTA" --body "$CUERPO"
+              if [ "$ANTES" != "$HUELLA" ]; then
+                gh issue comment "$ABIERTA" --body "Ha cambiado lo que falla: ahora **$HUELLA** (antes $ANTES)."
+              fi
+            fi
+          elif [ -n "$ABIERTA" ]; then
+            gh issue close "$ABIERTA" --comment "$(printf 'Todo vuelve a funcionar.\n\n%s' "$(cat salida-vigilante/informe.md)")"
+          fi
