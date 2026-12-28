@@ -1,21 +1,11 @@
 {
- "comprobado": "2026-12-27T19:50:19.444Z",
+ "comprobado": "2026-12-28T01:09:11.770Z",
  "desvios": [
   {
    "a": 4095,
    "t": "CORTE TRÁFICO SAN SILVESTRE 2026",
    "desde": "2026-12-31",
    "hasta": "2026-12-31",
-   "l": [],
-   "dib": [],
-   "sin": [],
-   "par": []
-  },
-  {
-   "a": 4094,
-   "t": "CORTE TRÁFICO PAPANOELADA MOTERA 2026",
-   "desde": "2026-12-27",
-   "hasta": "2026-12-27",
    "l": [],
    "dib": [],
    "sin": [],
@@ -146,7 +136,6 @@
  ],
  "informe": [
   "Aviso 4095 «CORTE TRÁFICO SAN SILVESTRE 2026»: cambiadas —; sin poder comprobar —; paradas anuladas —.",
-  "Aviso 4094 «CORTE TRÁFICO PAPANOELADA MOTERA 2026»: cambiadas —; sin poder comprobar —; paradas anuladas —.",
   "Aviso 4047, línea 25 → CABRAL - CAEIRO: sin dibujar (pasa por «Rúa da Pateira», cortada, y el aviso no dice por dónde va viniendo de su calle).",
   "Aviso 4047, línea 25 → CABRAL - CAEIRO: sin dibujar (pasa por «Rúa da Pateira», cortada, y el aviso no dice por dónde va viniendo de su calle).",
   "Aviso 4047, línea 6: deshecho por el tiempo real (el tiempo real da buses de la 6 en la parada anulada 3070).",

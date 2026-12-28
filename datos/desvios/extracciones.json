@@ -541,26 +541,6 @@
    "ocasional": null
   }
  },
- "4094": {
-  "huella": "4e03ece4d2faa5f0511e29a3cc69c2ae",
-  "fecha": "2026-12-22T13:17:01.405Z",
-  "modelo": "claude-code (tarea local)",
-  "pdf": "https://axenda-files.vigo.org/media/4094/165CORTETRAFICOPAPANOELADA2026_GAL__es.pdf",
-  "datos": {
-   "afecta_recorrido": true,
-   "resumen": "Cortes de tráfico por la Papanoelada Motera el domingo 27 de diciembre desde las 16:00 en Pedra Seixa, Teixugueiras, Ricardo Mella, Avda. Florida, Padre Seixas, Porriño, Avda. Castelao, Gran Vía, Venezuela y Avda. Camelias; alteraciones de recorrido y paradas sin itinerario detallado.",
-   "vigencia": {
-    "desde": "2026-12-27",
-    "hasta": "2026-12-27",
-    "hora_inicio": "16:00",
-    "hora_fin": null
-   },
-   "tramos": [],
-   "recortes": [],
-   "paradas_anuladas": [],
-   "ocasional": null
-  }
- },
  "4095": {
   "huella": "70c6edd4d748264a6b2a7e95a5b29206",
   "fecha": "2026-12-26T14:26:04.842Z",
