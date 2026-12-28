@@ -64,6 +64,11 @@ jobs:
         continue-on-error: true
         run: node scripts/especiales/nocturnos.mjs compilado
 
+      # Días enteros que el GTFS trae mal (1 de enero mezclado, sábados casi vacíos): respaldo/dias/.
+      - name: Sustituir días que vienen mal
+        continue-on-error: true
+        run: node scripts/especiales/dias.mjs compilado
+
       # Sentidos que el GTFS del Concello se deja (5A hacia Travesía de Vigo, desde el 03-12-2026).
       # Día a día manda el GTFS: cuando lo arreglen, este paso deja de actuar solo.
       - name: Completar sentidos que faltan
