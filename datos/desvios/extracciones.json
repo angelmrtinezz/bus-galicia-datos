@@ -542,17 +542,17 @@
   }
  },
  "4095": {
-  "huella": "70c6edd4d748264a6b2a7e95a5b29206",
-  "fecha": "2026-12-26T14:26:04.842Z",
+  "huella": "80df8e9612414d85156a10db339623cc",
+  "fecha": "2026-12-29T14:03:47.745Z",
   "modelo": "claude-code (tarea local)",
-  "pdf": "https://axenda-files.vigo.org/media/4095/166CORTETRAFICOSANSILVESTRE2026_GAL__es.pdf",
+  "pdf": "https://axenda-files.vigo.org/media/4095/166CORTETRAFICOSANSILVESTREVIGO2026_GAL__es.pdf",
   "datos": {
    "afecta_recorrido": true,
-   "resumen": "Cortes de tráfico por la carrera San Silvestre el jueves 31 de diciembre desde las 11:30 aproximadamente y hasta el fin de la carrera, en Berbés, Cánovas del Castillo, Praza de Compostela, Rosalía de Castro, Areal, García Barbón, Colón, Marqués de Valladares, Carral, Beiramar y García Olloqui; alteraciones de recorrido y paradas sin itinerario detallado.",
+   "resumen": "Cortes de tráfico por la carrera San Silvestre el jueves 31 de diciembre desde las 09:00 aproximadamente (según el PDF del 28 de diciembre; el texto de la web dice 11:30) y hasta el fin de la carrera, en Berbés, Cánovas del Castillo, Praza de Compostela, Rosalía de Castro, Areal, García Barbón, Colón, Marqués de Valladares, Carral, Beiramar y García Olloqui; alteraciones de recorrido y paradas sin itinerario detallado.",
    "vigencia": {
     "desde": "2026-12-31",
     "hasta": "2026-12-31",
-    "hora_inicio": "11:30",
+    "hora_inicio": "09:00",
     "hora_fin": null
    },
    "tramos": [],
