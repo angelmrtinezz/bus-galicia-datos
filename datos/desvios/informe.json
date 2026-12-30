@@ -1,16 +1,6 @@
 {
- "comprobado": "2026-12-28T19:30:48.080Z",
+ "comprobado": "2026-12-30T06:34:25.081Z",
  "desvios": [
-  {
-   "a": 4095,
-   "t": "CORTE TRÁFICO SAN SILVESTRE 2026",
-   "desde": "2026-12-31",
-   "hasta": "2026-12-31",
-   "l": [],
-   "dib": [],
-   "sin": [],
-   "par": []
-  },
   {
    "a": 4047,
    "t": "CORTE TRÁFICO ZONA BAGUNDA",
@@ -135,7 +125,7 @@
   }
  ],
  "informe": [
-  "Aviso 4095 «CORTE TRÁFICO SAN SILVESTRE 2026»: cambiadas —; sin poder comprobar —; paradas anuladas —.",
+  "Aviso 4095 «CORTE TRÁFICO SAN SILVESTRE 2026»: ha cambiado y está sin volver a leer (solo se marcan sus líneas).",
   "Aviso 4047, línea 25 → CABRAL - CAEIRO: sin dibujar (pasa por «Rúa da Pateira», cortada, y el aviso no dice por dónde va viniendo de su calle).",
   "Aviso 4047, línea 25 → CABRAL - CAEIRO: sin dibujar (pasa por «Rúa da Pateira», cortada, y el aviso no dice por dónde va viniendo de su calle).",
   "Aviso 4047, línea 25 → CABRAL - CAEIRO: sin dibujar (pasa por «Rúa da Pateira», cortada, y el aviso no dice por dónde va viniendo de su calle).",
