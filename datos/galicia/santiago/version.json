@@ -1,15 +1,15 @@
 {
   "formato": 1,
   "zona": "santiago",
-  "generado": "2026-12-25T11:29:12.693Z",
+  "generado": "2027-01-01T12:41:43.470Z",
   "hashGtfs": "7e82163f3b77f9bdfde7141d39f54470205f9dd2332c5701d3fd097d69b85fc9",
-  "desde": "20261224",
+  "desde": "20261231",
   "hasta": "20270126",
   "reservaDesde": "20270120",
   "archivos": {
     "horarios": {
       "nombre": "horarios.json",
-      "bytes": 3176726
+      "bytes": 2629562
     },
     "formas": {
       "nombre": "formas.json",
