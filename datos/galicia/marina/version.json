@@ -1,23 +1,23 @@
 {
   "formato": 1,
   "zona": "marina",
-  "generado": "2027-01-01T12:44:32.984Z",
-  "hashGtfs": "7e82163f3b77f9bdfde7141d39f54470205f9dd2332c5701d3fd097d69b85fc9",
-  "desde": "20261231",
-  "hasta": "20270126",
-  "reservaDesde": "20270120",
+  "generado": "2027-01-02T11:25:02.096Z",
+  "hashGtfs": "667daba5682407b10edc6d3b027d2775c0f8d4524aa69e0064d155cad50001de",
+  "desde": "20270101",
+  "hasta": "20270202",
+  "reservaDesde": "20270127",
   "archivos": {
     "horarios": {
       "nombre": "horarios.json",
-      "bytes": 527096
+      "bytes": 669488
     },
     "formas": {
       "nombre": "formas.json",
-      "bytes": 486108
+      "bytes": 491570
     },
     "lineas": {
       "nombre": "lineas.json",
-      "bytes": 20555
+      "bytes": 20635
     }
   },
   "fuente": "Autobuses Xunta de Galicia (Transporte Público de Galicia) · Punto de Acceso Nacional (NAP)"
